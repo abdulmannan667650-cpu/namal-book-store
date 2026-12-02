@@ -1,0 +1,4021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NB — Namal Book Store | Urdu Novels, Self-Help & Islamic Books</title>
+  <style>
+    :root {
+      --bg: #fdf6f8;
+      --surface: #ffffff;
+      --surface-warm: #fce7f3;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --border: #f3dce6;
+      --primary: #9d174d;       /* Deep Rose / Berry */
+      --primary-dark: #831843;
+      --accent: #be185d;        /* Soft Rose Pink Accent */
+      --accent-soft: #fce7f3;
+      --primary-soft: #fdf2f8;
+      --danger: #dc2626;
+      --success: #15803d;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 3px rgba(31, 41, 55, 0.06);
+      --shadow-md: 0 12px 26px -6px rgba(157, 23, 77, 0.12), 0 4px 10px -4px rgba(31, 41, 55, 0.05);
+      --shadow-lg: 0 22px 48px -12px rgba(31, 41, 55, 0.24);
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Nastaliq Urdu", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .urdu-text {
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Announcement Bar */
+    .announcement-bar {
+      background: #1f2937;
+      color: #fdf2f8;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .announcement-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .sub-nav-bar {
+      border-top: 1px solid var(--border);
+      background: var(--primary-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 10px 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a, .nav-links button {
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links button:hover {
+      color: var(--primary);
+      background: var(--accent-soft);
+    }
+
+    .search-box {
+      flex: 1;
+      width: 100%;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      border-radius: 999px;
+      border: 1.5px solid #e5b8cc;
+      background: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #111827;
+      -webkit-text-fill-color: #111827;
+      caret-color: var(--primary);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input::placeholder {
+      color: #6b7280;
+      opacity: 1;
+    }
+
+    .search-box input:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(157, 23, 77, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary);
+      pointer-events: none;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-mark {
+      min-width: 54px;
+      height: 42px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #9d174d, #db2777);
+      color: #fdf2f8;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo-text strong {
+      display: block;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .nb-hero-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .nb-hero-monogram {
+      background: #fef3c7;
+      color: var(--primary-dark);
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      padding: 6px 16px;
+      border-radius: 14px;
+      line-height: 1.1;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo-text span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links-placeholder-removed { display: none; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .currency-select {
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    .icon-btn {
+      position: relative;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-count {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: var(--transition);
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #92400e; }
+    .btn-light { background: #fff; color: var(--primary); }
+    .btn-light:hover { background: #fce7f3; }
+    .btn-outline-light { border: 1px solid rgba(255,255,255,0.35); color: #fff; background: rgba(255,255,255,0.08); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.18); }
+    .btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .btn-ghost:hover { background: var(--surface-warm); border-color: #d6d3d1; }
+    .btn-sm { padding: 7px 12px; font-size: 0.81rem; border-radius: 8px; }
+
+    /* Hero */
+    .hero { padding: 24px 0 22px; }
+
+    .hero-card {
+      background: linear-gradient(135deg, #1f2937 0%, #500724 55%, #831843 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 28px 34px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-cover-wrap {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(251, 207, 232, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      background: #1f2937;
+    }
+
+    .hero-cover-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(251, 207, 232, 0.16);
+      border: 1px solid rgba(251, 207, 232, 0.35);
+      color: #fbcfe8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #e7e5e4;
+      font-size: 0.98rem;
+      max-width: 540px;
+      margin-bottom: 22px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-picks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .hero-pick-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: left;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .hero-pick-thumb {
+      width: 58px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-pick-info {
+      min-width: 0;
+    }
+
+    .hero-pick-card:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .hero-pick-card small {
+      color: #fbcfe8;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+    }
+
+    .hero-pick-card strong {
+      display: block;
+      font-size: 0.92rem;
+      margin: 3px 0;
+      line-height: 1.25;
+    }
+
+    .hero-pick-card span {
+      font-size: 0.8rem;
+      color: #e7e5e4;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 20px 0 32px;
+    }
+
+    .trust-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trust-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .trust-item h4 { font-size: 0.9rem; font-weight: 700; }
+    .trust-item p { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Author Spotlight Strip */
+    .author-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .author-strip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .author-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .author-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .author-chip:hover, .author-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Bundle Deals */
+    .bundles-section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .bundle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .bundle-card {
+      background: linear-gradient(135deg, #ffffff, #faf6ee);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bundle-badge {
+      align-self: flex-start;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .bundle-card h3 { font-size: 1.06rem; font-weight: 800; }
+    .bundle-card p { font-size: 0.85rem; color: var(--text-muted); flex: 1; }
+
+    .bundle-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Catalog Toolbar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .select-control {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .price-filter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .price-filter input[type="range"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Book Cards Grid */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 22px;
+      margin-bottom: 52px;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #d6d3d1;
+    }
+
+    .book-cover-stage {
+      position: relative;
+      height: 270px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-warm);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .book-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+      display: block;
+    }
+
+    .book-card:hover .book-photo {
+      transform: scale(1.05);
+    }
+
+    .detail-photo {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      display: block;
+    }
+
+    .cart-thumb-img {
+      width: 54px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bundle-banner-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      background: var(--surface-warm);
+      aspect-ratio: 4 / 5;
+    }
+
+    .bundle-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .bundle-card:hover .bundle-banner-img {
+      transform: scale(1.03);
+    }
+
+    /* 3D Styled Book Cover */
+    .book-cover {
+      width: 132px;
+      height: 188px;
+      border-radius: 4px 10px 10px 4px;
+      padding: 14px 12px 12px 16px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: -6px 8px 18px rgba(28, 25, 23, 0.25), inset 6px 0 0 rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transition: transform 0.28s ease;
+      overflow: hidden;
+    }
+
+    .book-card:hover .book-cover {
+      transform: rotateY(-6deg) scale(1.03);
+    }
+
+    .book-cover-cat {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+      font-weight: 700;
+    }
+
+    .book-cover-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 4px 0;
+    }
+
+    .book-cover-urdu {
+      font-size: 0.85rem;
+      opacity: 0.95;
+      line-height: 1.6;
+    }
+
+    .book-cover-author {
+      font-size: 0.7rem;
+      opacity: 0.88;
+      border-top: 1px solid rgba(255,255,255,0.28);
+      padding-top: 6px;
+      font-weight: 600;
+    }
+
+    .book-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-sale { background: #fee2e2; color: #b91c1c; }
+    .badge-new { background: #dcfce7; color: #15803d; }
+    .badge-hot { background: #fef3c7; color: #92400e; }
+
+    .wishlist-fab {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .wishlist-fab:hover, .wishlist-fab.active {
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .lang-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .book-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .book-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .rating {
+      color: #d97706;
+      font-weight: 700;
+    }
+
+    .book-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .book-title:hover { color: var(--primary); }
+
+    .book-author {
+      font-size: 0.83rem;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .book-author:hover { text-decoration: underline; }
+
+    .book-specs {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .book-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-now { font-size: 1.12rem; font-weight: 800; color: var(--text); }
+    .price-old { font-size: 0.8rem; color: var(--text-muted); text-decoration: line-through; margin-left: 4px; }
+
+    .card-actions { display: flex; gap: 6px; }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state h3 { margin-bottom: 6px; }
+    .empty-state p { color: var(--text-muted); margin-bottom: 14px; font-size: 0.9rem; }
+
+    /* Drawers & Modals */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.5);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(450px, 100vw);
+      background: var(--surface);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-warm);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+
+    .close-btn:hover { background: var(--border); }
+
+    .shipping-bar {
+      background: var(--primary-soft);
+      padding: 11px 22px;
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+      border-bottom: 1px solid #fbcfe8;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: #fbcfe8;
+      border-radius: 999px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      align-items: center;
+    }
+
+    .cart-mini-cover {
+      width: 52px;
+      height: 74px;
+      border-radius: 3px 6px 6px 3px;
+      flex-shrink: 0;
+      padding: 6px;
+      color: #fff;
+      font-size: 0.56rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: -3px 4px 10px rgba(0,0,0,0.18), inset 4px 0 0 rgba(0,0,0,0.2);
+    }
+
+    .cart-info { flex: 1; min-width: 0; }
+    .cart-info h4 { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cart-variant { font-size: 0.77rem; color: var(--text-muted); margin-bottom: 6px; }
+
+    .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .qty-ctrl { display: inline-flex; align-items: center; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; }
+    .qty-ctrl button { width: 28px; height: 28px; font-weight: 700; }
+    .qty-ctrl span { min-width: 24px; text-align: center; font-size: 0.84rem; font-weight: 700; }
+
+    .gift-box {
+      border: 1px dashed var(--accent);
+      background: #fffbeb;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+
+    .gift-box label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .drawer-footer {
+      padding: 16px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .promo-row { display: flex; gap: 8px; }
+    .promo-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .summary-line { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--text-muted); }
+    .summary-total { display: flex; justify-content: space-between; font-size: 1.08rem; font-weight: 800; padding-top: 8px; border-top: 1px solid var(--border); }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal.open { pointer-events: auto; opacity: 1; }
+
+    .modal-card {
+      width: min(820px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      padding: 28px;
+      position: relative;
+    }
+
+    .book-detail-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .detail-cover-wrap {
+      background: var(--surface-warm);
+      border-radius: 16px;
+      padding: 26px;
+      display: grid;
+      place-items: center;
+    }
+
+    .detail-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      margin: 12px 0;
+    }
+
+    .variant-options { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .variant-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface);
+    }
+    .variant-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+    .excerpt-box {
+      background: #fffdf7;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: #292524;
+      display: none;
+    }
+
+    .excerpt-box.show { display: block; }
+
+    .reviews-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .review-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 0.82rem; font-weight: 600; }
+    .form-field input, .form-field select, .form-field textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .form-field input:focus, .form-field textarea:focus { border-color: var(--primary); }
+
+    .payment-methods { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
+    .pay-option {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+      font-size: 0.83rem;
+      font-weight: 600;
+      background: var(--bg);
+    }
+    .pay-option.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+    /* Footer */
+    .footer {
+      background: #1f2937;
+      color: #e5e7eb;
+      padding: 48px 0 26px;
+      margin-top: 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    .footer h4 { color: #fff; font-size: 0.95rem; margin-bottom: 12px; }
+    .footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; }
+    .footer ul a:hover { color: #fde68a; }
+
+    .newsletter-form { display: flex; gap: 8px; margin-top: 10px; }
+    .newsletter-form input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      outline: none;
+      font-size: 0.86rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #a8a29e;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #1c1917;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 55;
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 28px rgba(22, 163, 74, 0.38);
+      transition: var(--transition);
+    }
+
+    .whatsapp-float:hover {
+      background: #15803d;
+      transform: translateY(-2px);
+    }
+
+    .payment-account-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #14532d;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 980px) {
+      .hero-card { padding: 18px; gap: 18px; }
+      .hero-bottom-grid { grid-template-columns: 1fr; }
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+      .bundle-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      .nav-inner { flex-wrap: wrap; gap: 10px; padding: 10px 0; }
+      .search-box { order: 3; flex: 1 1 100%; max-width: 100%; width: 100%; }
+      .nav-links { justify-content: flex-start; gap: 10px; font-size: 0.84rem; }
+      .logo-text span { display: none; }
+      .logo-text strong { font-size: 1rem; }
+      .hero-cover-img { max-height: 210px; }
+      .trust-strip, .book-detail-grid, .form-grid, .footer-grid, .bundle-grid { grid-template-columns: 1fr; }
+      .book-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .book-cover-stage { height: 205px; }
+      .book-body { padding: 12px; }
+      .book-title { font-size: 0.92rem; }
+      .card-actions { flex-direction: column; width: 100%; }
+      .book-footer { flex-direction: column; align-items: stretch; }
+      .hero-picks { grid-template-columns: 1fr; }
+      .icon-btn .btn-label { display: none; }
+      .modal-card { padding: 18px; border-radius: 16px; }
+      .whatsapp-float { right: 14px; bottom: 14px; padding: 10px 15px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement -->
+  <div class="announcement-bar">
+    <span class="announcement-badge">MEGA SALE: 45% – 50% OFF</span>
+    <span>Free All-Pakistan Delivery over <strong>Rs. 2,500</strong> • Extra Discount Codes: <strong>NB10</strong> (10% OFF) &amp; <strong>NAMAL20</strong> (20% OFF)</span>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">NB</span>
+        <div class="logo-text">
+          <strong>NAMAL BOOK STORE</strong>
+          <span>Urdu Novels • Self-Help • Islamic</span>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search books by title, author, or ISBN..." aria-label="Search books" />
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="ordersBtn" title="Track Orders">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+          </svg>
+          <span class="btn-label">Orders</span>
+        </button>
+
+        <button class="icon-btn" id="cartBtn" title="Shopping Cart">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="btn-label">Bag</span>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sub-nav-bar">
+      <div class="container">
+        <nav class="nav-links" aria-label="Bookstore Navigation">
+          <a href="#catalog" onclick="setCategory('All')">All Books</a>
+          <a href="#catalog" onclick="setCategory('Urdu Novels')">Urdu Novels</a>
+          <a href="#catalog" onclick="setCategory('Self-Help')">Self-Help</a>
+          <a href="#catalog" onclick="setCategory('Islamic Books')">Islamic</a>
+          <a href="#bundles">Bundles</a>
+          <button onclick="openRequestModal()">Request Book</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-cover-wrap">
+          <img src="images/logo.jpg" alt="NB — Namal Book Store Cover Logo" class="hero-cover-img" />
+        </div>
+
+        <div class="hero-bottom-grid">
+          <div>
+            <span class="hero-tag">All Books In Stock • Flat 45% – 50% OFF • Cash on Delivery</span>
+            <h1 class="serif">Urdu Novels, Self-Help &amp; Islamic Books at Unbeatable Prices.</h1>
+            <p>Shop bestselling Urdu novels, English self-help classics, authentic Islamic books, and poetry with up to 50% OFF — delivered safely across Pakistan with a free bookmark.</p>
+            <div class="hero-cta">
+              <a href="#catalog" class="btn btn-light">Browse All Books →</a>
+              <button class="btn btn-outline-light" onclick="openRequestModal()">Request a Rare Book</button>
+            </div>
+          </div>
+
+          <div class="hero-picks">
+            <button class="hero-pick-card" onclick="openBookModal(1)">
+              <img src="images/Namal_1850.jpeg" alt="Namal Novel Cover" class="hero-pick-thumb" />
+              <div class="hero-pick-info">
+                <small>45% OFF • Nemrah Ahmad</small>
+                <strong>Namal <span class="urdu-text">(نمل)</span></strong>
+                <span>Complete Novel • <span data-price="1850"></span></span>
+              </div>
+            </button>
+            <button class="hero-pick-card" onclick="openBookModal(2)">
+              <img src="images/haalim (2150rs).jpeg" alt="Haalim Novel Cover" class="hero-pick-thumb" />
+              <div class="hero-pick-info">
+                <small>50% OFF • Nemrah Ahmad</small>
+                <strong>Haalim <span class="urdu-text">(حالم)</span></strong>
+                <span>Full Set • <span data-price="2150"></span></span>
+              </div>
+            </button>
+            <button class="hero-pick-card" onclick="openBookModal(5)">
+              <img src="images/Bismil_2200.jpeg" alt="Bismil Novel Cover" class="hero-pick-thumb" />
+              <div class="hero-pick-info">
+                <small>45% OFF • Mehrulnisa Shahmeer</small>
+                <strong>Bismil <span class="urdu-text">(بسمل)</span></strong>
+                <span>Bestseller • <span data-price="2200"></span></span>
+              </div>
+            </button>
+            <button class="hero-pick-card" onclick="openBookModal(8)">
+              <img src="images/abdullah_1550.jpeg" alt="Abdullah Novel Cover" class="hero-pick-thumb" />
+              <div class="hero-pick-info">
+                <small>50% OFF • Hashim Nadeem</small>
+                <strong>Abdullah <span class="urdu-text">(عبداللہ)</span></strong>
+                <span>Complete Yakja • <span data-price="1550"></span></span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip" aria-label="Bookstore Guarantees">
+      <div class="trust-item">
+        <div class="trust-icon">📖</div>
+        <div>
+          <h4>Look Inside Preview</h4>
+          <p>Read sample pages before buying</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🚚</div>
+        <div>
+          <h4>COD &amp; Fast Dispatch</h4>
+          <p>Bubble-wrapped safe delivery</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🎁</div>
+        <div>
+          <h4>Gift Wrap &amp; Bookmark</h4>
+          <p>Send books with personal notes</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🔎</div>
+        <div>
+          <h4>Book Request Service</h4>
+          <p>Can't find a title? Request it</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse by Author -->
+    <section class="author-strip">
+      <div class="author-strip-header">
+        <div>
+          <strong style="font-size: 1rem;">Browse by Popular Authors</strong>
+          <span style="font-size: 0.82rem; color: var(--text-muted); margin-left: 8px;">Tap an author to filter their books</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="clearAuthor()">Show All Authors</button>
+      </div>
+      <div class="author-chips" id="authorChips"></div>
+    </section>
+
+    <!-- Bundle Deals -->
+    <section id="bundles" class="bundles-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title serif">Curated Book Bundles (Save Up to 50%)</h2>
+          <p class="section-subtitle">Handpicked multi-book sets in PKR for gifting or building your personal library</p>
+        </div>
+      </div>
+      <div class="bundle-grid" id="bundleGrid"></div>
+    </section>
+
+    <!-- Main Catalog -->
+    <section id="catalog">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title serif">Bookstore Catalog</h2>
+          <p class="section-subtitle" id="resultCount">Showing all 16 books</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="category-pills" id="categoryPills"></div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <select id="languageFilter" class="select-control" aria-label="Filter by language">
+              <option value="All">All Languages</option>
+              <option value="Urdu">Urdu Books (Hardcover)</option>
+              <option value="English">English Books (Card Cover)</option>
+            </select>
+
+            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 600; cursor: pointer;">
+              <input type="checkbox" id="inStockOnly" /> In Stock Only
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <div class="price-filter">
+              <label for="priceRange">Max: <strong id="priceValue">Rs. 2,500</strong></label>
+              <input type="range" id="priceRange" min="300" max="2500" step="50" value="2500" />
+            </div>
+
+            <select id="sortSelect" class="select-control" aria-label="Sort books">
+              <option value="featured">Sort: Bestselling</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom: 12px;">
+            <span class="logo-mark">NB</span>
+            <div class="logo-text">
+              <strong style="color: #fff;">NAMAL BOOK STORE</strong>
+              <span style="color: #a8a29e;">Pakistan's Online Bookstore</span>
+            </div>
+          </div>
+          <p style="font-size: 0.88rem; color: #a8a29e; max-width: 310px;">
+            Dedicated to Pakistani readers of Urdu literature, self-growth, and authentic Islamic scholarship. Every parcel ships nationwide with Cash on Delivery and a free bookmark.
+          </p>
+        </div>
+
+        <div>
+          <h4>Book Categories</h4>
+          <ul>
+            <li><a href="#catalog" onclick="setCategory('Urdu Novels')">Urdu Novels</a></li>
+            <li><a href="#catalog" onclick="setCategory('Self-Help')">English Self-Help</a></li>
+            <li><a href="#catalog" onclick="setCategory('Islamic Books')">Islamic Books</a></li>
+            <li><a href="#catalog" onclick="setCategory('Urdu Poetry')">Urdu Poetry &amp; Classics</a></li>
+            <li><a href="#bundles">Mega Sale Packages</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Reader Services</h4>
+          <ul>
+            <li><a href="#" onclick="event.preventDefault(); openRequestModal();">Request an Out-of-Stock Book</a></li>
+            <li><a href="#" onclick="event.preventDefault(); openOrdersModal();">Track Your Parcel</a></li>
+            <li><a href="#bundles">Book Gift Bundles</a></li>
+            <li><a href="#catalog">Bulk / Library Orders</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Follow &amp; Contact Us</h4>
+          <ul style="gap: 10px;">
+            <li>
+              <a href="https://www.instagram.com/namalbookstore?knvt=MTlzY2V1N2kzdmIyYw==" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px;">
+                <span>📸</span> <span>Instagram — @namalbookstore</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/share/1ANughJhTX/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px;">
+                <span>📘</span> <span>Facebook — Namal Book Store</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/923270696900?text=Assalam-o-Alaikum%20NB%20Namal%20Book%20Store!" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px;">
+                <span>💬</span> <span>WhatsApp: 0327 0696900</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/923229395192?text=Assalam-o-Alaikum%20NB%20Namal%20Book%20Store!" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px;">
+                <span>💬</span> <span>WhatsApp: 0322 9395192</span>
+              </a>
+            </li>
+          </ul>
+          <p style="font-size: 0.78rem; color: #fbcfe8; margin-top: 10px;">
+            Order tracking ke liye WhatsApp par rabta karein (tracking ID send kar di jaye gi).
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 NB — Namal Book Store Pakistan. All rights reserved.</span>
+        <span>Codes: <strong>NB10</strong> (10% off) • <strong>NAMAL20</strong> (20% off)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Book Bag">
+    <div class="drawer-header">
+      <h3>Your Book Bag (<span id="drawerCartCount">0</span>)</h3>
+      <button class="close-btn" onclick="closeAllOverlays()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="shipping-bar">
+      <div id="shippingMsg">Add Rs. 2,500 more for Free Delivery!</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingProgress" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <div class="drawer-footer">
+      <div class="gift-box">
+        <label>
+          <input type="checkbox" id="giftWrapToggle" onchange="toggleGiftWrap(this.checked)" />
+          <span>Add Gift Wrap + Calligraphy Bookmark (<span id="giftPriceLabel">Rs. 150</span>)</span>
+        </label>
+      </div>
+
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (NB10 / NAMAL20)" />
+        <button class="btn btn-ghost btn-sm" onclick="applyPromo()">Apply</button>
+      </div>
+
+      <div class="summary-line"><span>Subtotal</span><span id="subtotalText">Rs. 0</span></div>
+      <div class="summary-line" id="giftRow" style="display: none;"><span>Gift Wrap &amp; Bookmark</span><span id="giftRowVal">Rs. 150</span></div>
+      <div class="summary-line" id="discountRow" style="display: none; color: var(--success);">
+        <span>Discount (<span id="promoCodeLabel"></span>)</span>
+        <span id="discountText">-Rs. 0</span>
+      </div>
+      <div class="summary-line"><span>Shipping</span><span id="shippingText">Rs. 0</span></div>
+      <div class="summary-total"><span>Total</span><span id="totalText">Rs. 0</span></div>
+
+      <button class="btn btn-primary" id="checkoutTrigger" onclick="openCheckoutModal()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Book Details / Look Inside / Reviews Modal -->
+  <div class="modal" id="bookModal" role="dialog" aria-modal="true">
+    <div class="modal-card" id="bookModalContent"></div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true">
+    <div class="modal-card" id="checkoutContent"></div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div class="modal" id="ordersModal" role="dialog" aria-modal="true">
+    <div class="modal-card" id="ordersContent"></div>
+  </div>
+
+  <!-- Request a Book Modal -->
+  <div class="modal" id="requestModal" role="dialog" aria-modal="true">
+    <div class="modal-card" id="requestContent"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="whatsapp-float" href="https://wa.me/923229395192?text=Assalam-o-Alaikum%20NB%20Namal%20Book%20Store!%20Mujhe%20books%20ke%20baray%20mein%20maloomat%20chahiye." target="_blank" rel="noopener" aria-label="Order or chat on WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.43-9.88 9.89-9.88 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.88 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    const BOOKS = [
+      {
+        id: 1,
+        title: "Namal",
+        urduTitle: "نمل",
+        author: "Nemrah Ahmad",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 1850,
+        oldPricePKR: 3360,
+        hardcoverExtraPKR: 600,
+        rating: 4.9,
+        reviewsCount: 612,
+        pages: 1120,
+        isbn: "978-969-615-089-3",
+        publisher: "Zanjabeel Publications",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        image: "images/Namal_1850.jpeg",
+        coverGrad: "linear-gradient(155deg, #1e293b, #334155, #0f172a)",
+        coverType: "Hardcover",
+        synopsis: "An intricate legal-thriller and family saga inspired by Surah An-Naml, weaving justice, betrayal, and moral courage into an unforgettable narrative.",
+        excerpt: "انصاف صرف عدالتوں میں نہیں ہوتا، کبھی کبھی وقت خود ہر راز سے پردہ اٹھا دیتا ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 2,
+        title: "Haalim",
+        urduTitle: "حالم",
+        author: "Nemrah Ahmad",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 2150,
+        oldPricePKR: 4300,
+        hardcoverExtraPKR: 650,
+        rating: 4.9,
+        reviewsCount: 534,
+        pages: 1080,
+        isbn: "978-969-615-104-3",
+        publisher: "Zanjabeel Publications",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/haalim (2150rs).jpeg",
+        coverGrad: "linear-gradient(155deg, #0f3f22, #14532d, #064e3b)",
+        coverType: "Hardcover",
+        synopsis: "A gripping time-travel mystery blending Kuala Lumpur, politics, dreams, and destiny as Taliya Murad and Fateh Ramzi chase hidden truths.",
+        excerpt: "خواب دیکھنے والے کبھی ہارتے نہیں، وہ بس جاگنے کا صحیح وقت تلاش کرتے ہیں۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 3,
+        title: "Mala",
+        urduTitle: "مالا",
+        author: "Nemrah Ahmad",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 2200,
+        oldPricePKR: 4000,
+        hardcoverExtraPKR: 650,
+        rating: 4.9,
+        reviewsCount: 498,
+        pages: 960,
+        isbn: "978-969-615-120-3",
+        publisher: "Zanjabeel Publications",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        image: "images/Mala_2200.jpeg",
+        coverGrad: "linear-gradient(155deg, #7c2d12, #431407, #1c1917)",
+        coverType: "Hardcover",
+        synopsis: "A deeply layered story of sacrifice, healing, and spiritual resilience by Nemrah Ahmad.",
+        excerpt: "جب دل ٹوٹتے ہیں تو انسان کو احساس ہوتا ہے کہ اصل سہارا صرف رب کی ذات ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 4,
+        title: "Jannat Kay Pattay",
+        urduTitle: "جنت کے پتے",
+        author: "Nemrah Ahmad",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 1100,
+        oldPricePKR: 2200,
+        hardcoverExtraPKR: 500,
+        rating: 4.9,
+        reviewsCount: 720,
+        pages: 640,
+        isbn: "978-969-615-044-2",
+        publisher: "Zanjabeel Publications",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/jannat_k_patty_1100Rs.jpeg",
+        coverGrad: "linear-gradient(155deg, #7c2d12, #9a3412, #431407)",
+        coverType: "Hardcover",
+        synopsis: "Set between Islamabad and Istanbul, Haya Suleman discovers resilience, modesty, and mystery through trials of espionage and Quranic reflection.",
+        excerpt: "کبھی کبھی ہم جن چیزوں کو اپنی زندگی کا سب سے بڑا نقصان سمجھتے ہیں، وہی اللہ کی طرف سے ہمارے لیے سب سے بڑی حفاظت ہوتی ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 5,
+        title: "Bismil",
+        urduTitle: "بسمل",
+        author: "Mehrulnisa Shahmeer",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 2200,
+        oldPricePKR: 4000,
+        hardcoverExtraPKR: 600,
+        rating: 4.9,
+        reviewsCount: 445,
+        pages: 890,
+        isbn: "978-969-780-021-4",
+        publisher: "Ilm-o-Irfan Publishers",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        image: "images/Bismil_2200.jpeg",
+        coverGrad: "linear-gradient(155deg, #7f1d1d, #450a0a, #1c1917)",
+        coverType: "Hardcover",
+        synopsis: "An intense and emotionally gripping Urdu novel exploring wounded pride, devotion, and redemption.",
+        excerpt: "کچھ زخم وقت کے ساتھ بھرتے نہیں، بس انسان ان کے ساتھ جینا سیکھ لیتا ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 6,
+        title: "Bakht",
+        urduTitle: "بخت",
+        author: "Mehrulnisa Shahmeer",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 1300,
+        oldPricePKR: 2600,
+        hardcoverExtraPKR: 500,
+        rating: 4.8,
+        reviewsCount: 360,
+        pages: 560,
+        isbn: "978-969-780-018-4",
+        publisher: "Ilm-o-Irfan Publishers",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/Bakht_1300Rs.jpeg",
+        coverGrad: "linear-gradient(155deg, #9d174d, #831843, #500724)",
+        coverType: "Hardcover",
+        synopsis: "Jin ki aankhein jitna roti hain, un ke dil utne hi narm par jate hain — a poignant tale of destiny, patience, and hope.",
+        excerpt: "جن کی آنکھیں جتنا روتی ہیں، ان کے دل اتنے ہی نرم پڑ جاتے ہیں۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 7,
+        title: "Bogi Number 12",
+        urduTitle: "بوگی نمبر 12",
+        author: "Mehrulnisa Shahmeer",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 450,
+        oldPricePKR: 900,
+        hardcoverExtraPKR: 350,
+        rating: 4.8,
+        reviewsCount: 240,
+        pages: 220,
+        isbn: "978-969-780-012-2",
+        publisher: "Ilm-o-Irfan Publishers",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/Bogi_Number_12_450.jpeg",
+        coverGrad: "linear-gradient(155deg, #422006, #1c1917, #09090b)",
+        coverType: "Hardcover",
+        synopsis: "A suspenseful train-journey mystery filled with twists, unspoken secrets, and unforgettable characters.",
+        excerpt: "رات کی اس خاموش ٹرین میں بوگی نمبر 12 کا ہر مسافر ایک الگ راز لیے بیٹھا تھا۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 8,
+        title: "Abdullah (Complete Yakja)",
+        urduTitle: "عبداللہ (یکجا)",
+        author: "Hashim Nadeem",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 1550,
+        oldPricePKR: 3100,
+        hardcoverExtraPKR: 550,
+        rating: 5.0,
+        reviewsCount: 580,
+        pages: 780,
+        isbn: "978-969-587-210-6",
+        publisher: "Al-Quraish Publications",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/abdullah_1550.jpeg",
+        coverGrad: "linear-gradient(155deg, #991b1b, #0f766e, #1e293b)",
+        coverType: "Hardcover",
+        synopsis: "A spiritual Sufi masterpiece tracing the transformation from worldly love (Ishq-e-Majazi) to divine love (Ishq-e-Haqiqi).",
+        excerpt: "محبت جب اپنی انتہا کو پہنچتی ہے تو انسان کو خود سے نکال کر رب کے در پر لے آتی ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 9,
+        title: "Man-o-Salwa",
+        urduTitle: "من و سلویٰ",
+        author: "Umera Ahmed",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 1400,
+        oldPricePKR: 2550,
+        hardcoverExtraPKR: 500,
+        rating: 4.9,
+        reviewsCount: 470,
+        pages: 610,
+        isbn: "978-969-587-115-4",
+        publisher: "Ilm-o-Irfan Publishers",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        image: "images/Man_o_Salwa_1400.jpeg",
+        coverGrad: "linear-gradient(155deg, #065f46, #047857, #022c22)",
+        coverType: "Hardcover",
+        synopsis: "Umera Ahmed's classic novel about contentment, testing desires, and discovering true inner peace beyond material illusions.",
+        excerpt: "انسان جب اپنی خواہشوں کے پیچھے بھاگتا ہے تو وہ من و سلویٰ جیسی نعمتوں کی قدر کھو دیتا ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 10,
+        title: "Hasil",
+        urduTitle: "حاصل",
+        author: "Umera Ahmed",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 490,
+        oldPricePKR: 980,
+        hardcoverExtraPKR: 350,
+        rating: 4.8,
+        reviewsCount: 290,
+        pages: 260,
+        isbn: "978-969-587-128-4",
+        publisher: "Ilm-o-Irfan Publishers",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/Hasil (490Rs).jpeg",
+        coverGrad: "linear-gradient(155deg, #b45309, #991b1b, #1c1917)",
+        coverType: "Hardcover",
+        synopsis: "An insightful reflection on life's true gains and losses when measured against faith and integrity.",
+        excerpt: "زندگی کا اصل حاصل وہی ہے جو انسان کو اس کے رب کے قریب کر دے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 11,
+        title: "Lahasil",
+        urduTitle: "لاحاصل",
+        author: "Umera Ahmed",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 490,
+        oldPricePKR: 980,
+        hardcoverExtraPKR: 350,
+        rating: 4.8,
+        reviewsCount: 310,
+        pages: 270,
+        isbn: "978-969-587-130-7",
+        publisher: "Ilm-o-Irfan Publishers",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/Lahasil_490.jpeg",
+        coverGrad: "linear-gradient(155deg, #1e3a8a, #7f1d1d, #0f172a)",
+        coverType: "Hardcover",
+        synopsis: "A moving companion story about regret, second chances, and turning back before it is too late.",
+        excerpt: "انسان جس چیز کو لاحاصل سمجھ کر چھوڑ دیتا ہے، اکثر وہی اس کی سب سے بڑی آزمائش ہوتی ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 12,
+        title: "Dana Pani",
+        urduTitle: "دانہ پانی",
+        author: "Umera Ahmed",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 490,
+        oldPricePKR: 890,
+        hardcoverExtraPKR: 350,
+        rating: 4.7,
+        reviewsCount: 215,
+        pages: 240,
+        isbn: "978-969-587-142-0",
+        publisher: "UA Books",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        image: "images/Dana Pani ( 490Rs).jpeg",
+        coverGrad: "linear-gradient(155deg, #d97706, #b45309, #14532d)",
+        coverType: "Hardcover",
+        synopsis: "A compelling story of rizq, family bonds, and trusting Allah's timing in every turn of life.",
+        excerpt: "رزق اور مقدر کے فیصلے آسمانوں پر ہوتے ہیں، انسان صرف کوشش کا پابند ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 13,
+        title: "Raja Gidh",
+        urduTitle: "راجہ گدھ",
+        author: "Bano Qudsia",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 850,
+        oldPricePKR: 1700,
+        hardcoverExtraPKR: 450,
+        rating: 4.9,
+        reviewsCount: 510,
+        pages: 480,
+        isbn: "978-969-351-220-1",
+        publisher: "Sang-e-Meel Publications",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/Raja_Gidh_850.jpeg",
+        coverGrad: "linear-gradient(155deg, #312e81, #1e1b4b, #0f172a)",
+        coverType: "Hardcover",
+        synopsis: "Bano Qudsia's immortal philosophical Urdu classic exploring love, madness, and the spiritual consequences of forbidden choices.",
+        excerpt: "رزقِ حرام انسان کے اندر کی بےچینی کو جنم دیتا ہے، اور عشقِ لاحاصل روح کو سوالوں کے صحرا میں چھوڑ دیتا ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 14,
+        title: "Maseel",
+        urduTitle: "ماثیل",
+        author: "Noor Rajpoot",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 1300,
+        oldPricePKR: 2360,
+        hardcoverExtraPKR: 500,
+        rating: 4.8,
+        reviewsCount: 332,
+        pages: 580,
+        isbn: "978-969-792-014-3",
+        publisher: "Qalamkaar",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        image: "images/Maseel_1300.jpeg",
+        coverGrad: "linear-gradient(155deg, #78716c, #44403c, #1c1917)",
+        coverType: "Hardcover",
+        synopsis: "Qissa-e-But Saaz Dil Ka — a deeply poetic novel by Noor Rajpoot about broken idols of the heart and finding inner light.",
+        excerpt: "قصہ بت ساز دل کا — جب دل کے تراشے ہوئے بت ٹوٹتے ہیں تب حقیقت سامنے آتی ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 15,
+        title: "Carpe Diem",
+        urduTitle: "کارپے ڈائم",
+        author: "Rabia Khan",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 1100,
+        oldPricePKR: 2200,
+        hardcoverExtraPKR: 500,
+        rating: 4.8,
+        reviewsCount: 280,
+        pages: 510,
+        isbn: "978-969-795-031-1",
+        publisher: "Dhanak Publications",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/carp_diem_1100.jpeg",
+        coverGrad: "linear-gradient(155deg, #7f1d1d, #991b1b, #1c1917)",
+        coverType: "Hardcover",
+        synopsis: "Seize the day — Rabia Khan's captivating Urdu romance and thriller about living with courage and passion.",
+        excerpt: "آج کے لمحے کو جینا سیکھو، کیونکہ کل کی ضمانت کسی کے پاس نہیں۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 16,
+        title: "Kahaf",
+        urduTitle: "کہف",
+        author: "Rabia Khan",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 1099,
+        oldPricePKR: 2000,
+        hardcoverExtraPKR: 500,
+        rating: 4.9,
+        reviewsCount: 305,
+        pages: 490,
+        isbn: "978-969-795-024-3",
+        publisher: "Al-Khair Publications",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        image: "images/kahaf_1099Rs.jpeg",
+        coverGrad: "linear-gradient(155deg, #292524, #44403c, #0c0a09)",
+        coverType: "Hardcover",
+        synopsis: "A gripping mystery and faith-anchored story by Rabia Khan where secrets surface from the depths of silence.",
+        excerpt: "کبھی کبھی اندھیروں کی غار میں ہی روشنی کی پہلی کرن ملتی ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 17,
+        title: "Hisar-e-Yaar",
+        urduTitle: "حصارِ یار",
+        author: "Rabia Khan",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 1100,
+        oldPricePKR: 2200,
+        hardcoverExtraPKR: 500,
+        rating: 4.8,
+        reviewsCount: 345,
+        pages: 520,
+        isbn: "978-969-795-019-9",
+        publisher: "Al-Hira Publications",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/hisar e yaar ( 1100).jpeg",
+        coverGrad: "linear-gradient(155deg, #27272a, #18181b, #09090b)",
+        coverType: "Hardcover",
+        synopsis: "Mohabbat woh qaid hai jo dil ko azaad kar deti hai — a beloved Urdu novel of loyalty, marriage, and heartfelt devotion.",
+        excerpt: "محبت وہ قید ہے جو دل کو آزاد کر دیتی ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 18,
+        title: "Usri Yusra",
+        urduTitle: "عُسراً یُسرا",
+        author: "Husna Hussain",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 1200,
+        oldPricePKR: 2400,
+        hardcoverExtraPKR: 500,
+        rating: 4.9,
+        reviewsCount: 265,
+        pages: 540,
+        isbn: "978-969-810-042-8",
+        publisher: "Zanjabeel / Al-Ilm",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/usri_yusra_1200Rs.jpeg",
+        coverGrad: "linear-gradient(155deg, #1e1b4b, #0f172a, #020617)",
+        coverType: "Hardcover",
+        synopsis: "Verily with hardship comes ease — a touching story of patience, heartbreak, and divine relief.",
+        excerpt: "الفاظ محبت میں اور تو نہیں کر سکتا، بس اتنا ہے کہ دعا کبھی کبھی نصیب ہوتی ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 19,
+        title: "Afaat",
+        urduTitle: "آفت — موت کی داستان",
+        author: "Ghazi Sikandar",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 1050,
+        oldPricePKR: 1900,
+        hardcoverExtraPKR: 450,
+        rating: 4.8,
+        reviewsCount: 230,
+        pages: 460,
+        isbn: "978-969-825-011-7",
+        publisher: "Novelistan Press",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        image: "images/afaat_1050rs.jpeg",
+        coverGrad: "linear-gradient(155deg, #0f172a, #1e3a8a, #020617)",
+        coverType: "Hardcover",
+        synopsis: "A high-stakes crime and police thriller by Ghazi Sikandar packed with suspense, investigation, and unexpected twists.",
+        excerpt: "اندھیرے کی ہر گلی میں ایک نیا راز دفن تھا، اور ہر قدم پر موت کا سایہ۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 20,
+        title: "Zard Patto Ki Malika",
+        urduTitle: "زرد پتوں کی ملکہ",
+        author: "Ghazi Sikandar",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 750,
+        oldPricePKR: 1500,
+        hardcoverExtraPKR: 400,
+        rating: 4.7,
+        reviewsCount: 198,
+        pages: 380,
+        isbn: "978-969-825-018-6",
+        publisher: "Novelistan Press",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/Zard_Patto_Ki_Malika_750Rs.jpeg",
+        coverGrad: "linear-gradient(155deg, #b45309, #991b1b, #451a03)",
+        coverType: "Hardcover",
+        synopsis: "An atmospheric autumn tale of courage, mystery, and emotional strength by Ghazi Sikandar.",
+        excerpt: "خزاں کے زرد پتے گرتے ضرور ہیں، مگر بہار کی امید کبھی ختم نہیں ہوتی۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 21,
+        title: "Ishq-e-Atish",
+        urduTitle: "عشقِ آتش",
+        author: "Sadia Rajpoot",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 950,
+        oldPricePKR: 1900,
+        hardcoverExtraPKR: 450,
+        rating: 4.9,
+        reviewsCount: 410,
+        pages: 450,
+        isbn: "978-969-755-008-1",
+        publisher: "Al-Khair Publications",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/Ishq_E_Atish_950.jpeg",
+        coverGrad: "linear-gradient(155deg, #047857, #065f46, #022c22)",
+        coverType: "Hardcover",
+        synopsis: "One of Pakistan's most celebrated romantic Urdu novels about pride, love, and redemption.",
+        excerpt: "عشق کی آگ انسان کو جلاتی نہیں، بلکہ کندن بنا کر نکھار دیتی ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 22,
+        title: "Mei Anmol",
+        urduTitle: "میں انمول",
+        author: "Nemrah Ahmad",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 950,
+        oldPricePKR: 1730,
+        hardcoverExtraPKR: 450,
+        rating: 4.8,
+        reviewsCount: 315,
+        pages: 390,
+        isbn: "978-969-615-033-6",
+        publisher: "Printech / Zanjabeel",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        image: "images/Mei_anmol_950.jpeg",
+        coverGrad: "linear-gradient(155deg, #0284c7, #0369a1, #0c4a6e)",
+        coverType: "Hardcover",
+        synopsis: "An inspiring story about self-worth, healing from past scars, and realizing your true value.",
+        excerpt: "تمہاری قدر کوئی دوسرا طے نہیں کر سکتا — تم خود انمول ہو۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 23,
+        title: "Paras",
+        urduTitle: "پارس",
+        author: "Nemrah Ahmad",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 550,
+        oldPricePKR: 1100,
+        hardcoverExtraPKR: 350,
+        rating: 4.8,
+        reviewsCount: 270,
+        pages: 260,
+        isbn: "978-969-615-021-3",
+        publisher: "Zanjabeel Publications",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/Paras_550.jpeg",
+        coverGrad: "linear-gradient(155deg, #0284c7, #be185d, #1e293b)",
+        coverType: "Hardcover",
+        synopsis: "A beloved short novel by Nemrah Ahmad about transformation, faith, and finding light in difficult times.",
+        excerpt: "کبھی کبھی ایک سچی دعا پوری زندگی کا رخ موڑ دیتی ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 24,
+        title: "Iblees",
+        urduTitle: "ابلیس",
+        author: "Nemrah Ahmad",
+        category: "Urdu Novels",
+        language: "Urdu",
+        pricePKR: 550,
+        oldPricePKR: 1000,
+        hardcoverExtraPKR: 350,
+        rating: 4.8,
+        reviewsCount: 255,
+        pages: 245,
+        isbn: "978-969-615-018-3",
+        publisher: "Zanjabeel Publications",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        image: "images/Iblees_550.jpeg",
+        coverGrad: "linear-gradient(155deg, #dc2626, #991b1b, #450a0a)",
+        coverType: "Hardcover",
+        synopsis: "A powerful thriller exploring human ego, deception, and moral awakening.",
+        excerpt: "تکبر وہ چنگاری ہے جو سب سے پہلے انسان کے اپنے دل کو جلاتی ہے۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 25,
+        title: "In the Silence You Left Behind",
+        urduTitle: "",
+        author: "Self-Help Collection",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 320,
+        oldPricePKR: 640,
+        rating: 4.8,
+        reviewsCount: 190,
+        pages: 224,
+        isbn: "978-969-900-101-1",
+        publisher: "NB International Prints",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/IN THE SILENCE YOU LEFT BEHIND SELF HELP BOOK 320 RS .jpeg",
+        coverGrad: "linear-gradient(155deg, #334155, #1e293b, #0f172a)",
+        coverType: "Card Cover",
+        synopsis: "A heartfelt emotional reflection on healing, letting go, and finding quiet strength after loss.",
+        excerpt: "“Sometimes the silence left behind teaches us the loudest lessons about our own resilience.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 26,
+        title: "The 48 Laws of Power",
+        urduTitle: "",
+        author: "Robert Greene",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 450,
+        oldPricePKR: 900,
+        rating: 4.9,
+        reviewsCount: 740,
+        pages: 452,
+        isbn: "978-0140280197",
+        publisher: "Penguin Books",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/THE 48 LAWS OF POWER SELF HELP BOOK 450 RS.jpeg",
+        coverGrad: "linear-gradient(155deg, #7f1d1d, #450a0a, #09090b)",
+        coverType: "Card Cover",
+        synopsis: "Amoral, cunning, ruthless, and instructive — 48 timeless laws distilled from three thousand years of history and strategy.",
+        excerpt: "“Law 1: Never Outshine the Master.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 27,
+        title: "Rich Dad Poor Dad",
+        urduTitle: "",
+        author: "Robert T. Kiyosaki",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 350,
+        oldPricePKR: 700,
+        rating: 4.9,
+        reviewsCount: 920,
+        pages: 336,
+        isbn: "978-1612680194",
+        publisher: "Plata Publishing",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/rich dad poor dad ( self help)  350 RS.jpeg",
+        coverGrad: "linear-gradient(155deg, #581c87, #3b0764, #1e1b4b)",
+        coverType: "Card Cover",
+        synopsis: "What the rich teach their kids about money that the poor and middle class do not — the #1 personal finance classic.",
+        excerpt: "“The poor and the middle class work for money. The rich have money work for them.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 28,
+        title: "The Forty Rules of Love",
+        urduTitle: "",
+        author: "Elif Shafak",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 450,
+        oldPricePKR: 900,
+        rating: 4.9,
+        reviewsCount: 810,
+        pages: 354,
+        isbn: "978-0143118527",
+        publisher: "Penguin Books",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/THE forty rules of love ( self help)  450 Rs.jpeg",
+        coverGrad: "linear-gradient(155deg, #9d174d, #831843, #500724)",
+        coverType: "Card Cover",
+        synopsis: "A spiritual novel weaving Rumi and Shams of Tabriz's timeless forty rules of divine love with modern life.",
+        excerpt: "“How we see God is a direct reflection of how we see ourselves.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 29,
+        title: "Atomic Habits",
+        urduTitle: "",
+        author: "James Clear",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 450,
+        oldPricePKR: 900,
+        rating: 4.9,
+        reviewsCount: 890,
+        pages: 320,
+        isbn: "978-0735211292",
+        publisher: "Avery / Penguin",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/atomic habits ( self help)  450 RS.jpeg",
+        coverGrad: "linear-gradient(155deg, #b45309, #92400e, #451a03)",
+        coverType: "Card Cover",
+        synopsis: "Tiny Changes, Remarkable Results. Learn an actionable four-step framework to build good habits, break bad ones, and master 1% daily improvement.",
+        excerpt: "“You do not rise to the level of your goals. You fall to the level of your systems.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 30,
+        title: "The Kite Runner",
+        urduTitle: "",
+        author: "Khaled Hosseini",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 430,
+        oldPricePKR: 860,
+        rating: 4.9,
+        reviewsCount: 640,
+        pages: 371,
+        isbn: "978-1594631931",
+        publisher: "Riverhead Books",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/the kite runner ( self help)  430 Rs.jpeg",
+        coverGrad: "linear-gradient(155deg, #0369a1, #075985, #0c4a6e)",
+        coverType: "Card Cover",
+        synopsis: "A deeply moving story of brotherhood, guilt, and redemption across Kabul and California.",
+        excerpt: "“For you, a thousand times over.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 31,
+        title: "Ikigai",
+        urduTitle: "",
+        author: "Hector Garcia & Francesc Miralles",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 320,
+        oldPricePKR: 640,
+        rating: 4.8,
+        reviewsCount: 520,
+        pages: 208,
+        isbn: "978-0143130727",
+        publisher: "Penguin Life",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/ikigai ( self help)  320 rs.jpeg",
+        coverGrad: "linear-gradient(155deg, #0f766e, #115e59, #042f2e)",
+        coverType: "Card Cover",
+        synopsis: "The Japanese secret to a long, purposeful, and happy life — discovering your reason for waking up every morning.",
+        excerpt: "“Our ikigai is hidden deep inside each of us, and finding it requires a patient search.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 32,
+        title: "The Power of Positive Thinking",
+        urduTitle: "",
+        author: "Norman Vincent Peale",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 420,
+        oldPricePKR: 840,
+        rating: 4.8,
+        reviewsCount: 410,
+        pages: 240,
+        isbn: "978-0743234801",
+        publisher: "Fireside",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/the power of positive thinking ( self help)  420Rs.jpeg",
+        coverGrad: "linear-gradient(155deg, #d97706, #b45309, #78350f)",
+        coverType: "Card Cover",
+        synopsis: "Practical techniques to overcome worry, build self-confidence, and achieve peace of mind.",
+        excerpt: "“Change your thoughts and you change your world.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 33,
+        title: "The Communist Manifesto",
+        urduTitle: "",
+        author: "Karl Marx & Friedrich Engels",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 320,
+        oldPricePKR: 640,
+        rating: 4.6,
+        reviewsCount: 185,
+        pages: 112,
+        isbn: "978-0140447576",
+        publisher: "Penguin Classics",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/the communist manifesto ( self help)  320 rs.jpeg",
+        coverGrad: "linear-gradient(155deg, #991b1b, #7f1d1d, #450a0a)",
+        coverType: "Card Cover",
+        synopsis: "One of the most influential political and historical texts ever written on class, society, and economics.",
+        excerpt: "A foundational historical pamphlet studied worldwide.",
+        isUrduExcerpt: false
+      },
+      {
+        id: 34,
+        title: "The Art of Reading Minds",
+        urduTitle: "",
+        author: "Henrik Fexeus",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 430,
+        oldPricePKR: 860,
+        rating: 4.8,
+        reviewsCount: 310,
+        pages: 272,
+        isbn: "978-1250205940",
+        publisher: "St. Martin's Essentials",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/the art of reading minds ( self help)  430 rs.jpeg",
+        coverGrad: "linear-gradient(155deg, #1e1b4b, #312e81, #0f172a)",
+        coverType: "Card Cover",
+        synopsis: "How to understand and influence others without them noticing through body language and subtle psychology.",
+        excerpt: "“Non-verbal communication speaks louder than words ever can.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 35,
+        title: "The Psychology of Money",
+        urduTitle: "",
+        author: "Morgan Housel",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 430,
+        oldPricePKR: 860,
+        rating: 4.9,
+        reviewsCount: 615,
+        pages: 256,
+        isbn: "978-0857197689",
+        publisher: "Harriman House",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/the psychology of money ( self help)  430 Rs .jpeg",
+        coverGrad: "linear-gradient(155deg, #065f46, #047857, #022c22)",
+        coverType: "Card Cover",
+        synopsis: "Timeless lessons on wealth, greed, and happiness showing why financial success has far more to do with behavior than spreadsheets.",
+        excerpt: "“Wealth is what you don't see.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 36,
+        title: "Attitude Is Everything",
+        urduTitle: "",
+        author: "Jeff Keller",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 350,
+        oldPricePKR: 700,
+        rating: 4.8,
+        reviewsCount: 390,
+        pages: 144,
+        isbn: "978-0979041037",
+        publisher: "INTI Publishing",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/attitude is everything ( self help)  350 rs .jpeg",
+        coverGrad: "linear-gradient(155deg, #0284c7, #0369a1, #0c4a6e)",
+        coverType: "Card Cover",
+        synopsis: "Change your attitude, change your life — 12 concise lessons to shift mindset, words, and daily action.",
+        excerpt: "“Your attitude is your window to the world.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 37,
+        title: "How to Win Friends and Influence People",
+        urduTitle: "",
+        author: "Dale Carnegie",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 420,
+        oldPricePKR: 840,
+        rating: 4.9,
+        reviewsCount: 840,
+        pages: 288,
+        isbn: "978-0671027032",
+        publisher: "Simon & Schuster",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/how to win friends and influence people ( self help)  420 Rs .jpeg",
+        coverGrad: "linear-gradient(155deg, #1d4ed8, #1e40af, #172554)",
+        coverType: "Card Cover",
+        synopsis: "The timeless bestseller on communication, persuasion, leadership, and building genuine human relationships.",
+        excerpt: "“You can make more friends in two months by becoming interested in other people than in two years by trying to get people interested in you.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 38,
+        title: "Sapiens: A Brief History of Humankind",
+        urduTitle: "",
+        author: "Yuval Noah Harari",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 350,
+        oldPricePKR: 700,
+        rating: 4.8,
+        reviewsCount: 680,
+        pages: 464,
+        isbn: "978-0062316097",
+        publisher: "Harper",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/sapiens ( self help)  350Rs .jpeg",
+        coverGrad: "linear-gradient(155deg, #78350f, #451a03, #1c1917)",
+        coverType: "Card Cover",
+        synopsis: "A sweeping narrative of human history from the Stone Age to the twenty-first century.",
+        excerpt: "“History began when humans invented gods, and will end when humans become gods.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 39,
+        title: "Ego Is the Enemy",
+        urduTitle: "",
+        author: "Ryan Holiday",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 380,
+        oldPricePKR: 760,
+        rating: 4.8,
+        reviewsCount: 430,
+        pages: 256,
+        isbn: "978-1591847816",
+        publisher: "Portfolio",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/ego is the enemy  ( self help).jpeg",
+        coverGrad: "linear-gradient(155deg, #27272a, #18181b, #09090b)",
+        coverType: "Card Cover",
+        synopsis: "Why our greatest obstacle to mastery, success, and recovery is not the outside world, but our own ego.",
+        excerpt: "“Ego is the enemy of what you want and of what you have.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 40,
+        title: "The Art of War",
+        urduTitle: "",
+        author: "Sun Tzu",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 350,
+        oldPricePKR: 700,
+        rating: 4.8,
+        reviewsCount: 510,
+        pages: 160,
+        isbn: "978-1590302255",
+        publisher: "Shambhala",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/the art of war  ( self help).jpeg",
+        coverGrad: "linear-gradient(155deg, #991b1b, #7c2d12, #1c1917)",
+        coverType: "Card Cover",
+        synopsis: "The ancient Chinese classic on strategy, discipline, and winning conflicts before they even begin.",
+        excerpt: "“Supreme excellence consists of breaking the enemy's resistance without fighting.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 41,
+        title: "Read People Like a Book",
+        urduTitle: "",
+        author: "Patrick King",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 390,
+        oldPricePKR: 780,
+        rating: 4.7,
+        reviewsCount: 295,
+        pages: 210,
+        isbn: "978-1647432508",
+        publisher: "PKM Press",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/read people like a book  ( self help) .jpeg",
+        coverGrad: "linear-gradient(155deg, #065f46, #0f766e, #042f2e)",
+        coverType: "Card Cover",
+        synopsis: "How to analyze, understand, and predict people's emotions, thoughts, intentions, and behaviors.",
+        excerpt: "“Every gesture tells a story if you know how to read the cues.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 42,
+        title: "The Art of Not Overthinking",
+        urduTitle: "",
+        author: "Shaurya Kapoor",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 380,
+        oldPricePKR: 760,
+        rating: 4.8,
+        reviewsCount: 340,
+        pages: 192,
+        isbn: "978-9354891120",
+        publisher: "Mindset Press",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/the art of not overthinking  ( self help).jpeg",
+        coverGrad: "linear-gradient(155deg, #0284c7, #1e3a8a, #0f172a)",
+        coverType: "Card Cover",
+        synopsis: "Break free from anxiety loops, quiet mental noise, and take calm, decisive action.",
+        excerpt: "“Overthinking steals today's peace for tomorrow's imaginary problems.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 43,
+        title: "Dark Psychology to Manipulate and Control People",
+        urduTitle: "",
+        author: "Arthur Horn",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 390,
+        oldPricePKR: 780,
+        rating: 4.7,
+        reviewsCount: 270,
+        pages: 218,
+        isbn: "978-1801342100",
+        publisher: "Mind Mastery",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/dark psychology to manipulate and control people ( self help).jpeg",
+        coverGrad: "linear-gradient(155deg, #18181b, #27272a, #09090b)",
+        coverType: "Card Cover",
+        synopsis: "Understand persuasion, manipulation tactics, and how to defend yourself against psychological influence.",
+        excerpt: "“Awareness is the strongest shield against covert persuasion.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 44,
+        title: "Don't Believe Everything You Think",
+        urduTitle: "",
+        author: "Joseph Nguyen",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 360,
+        oldPricePKR: 720,
+        rating: 4.9,
+        reviewsCount: 540,
+        pages: 130,
+        isbn: "978-9355431394",
+        publisher: "Authors Equity",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/don't believe everything you think ( self help).jpeg",
+        coverGrad: "linear-gradient(155deg, #334155, #475569, #0f172a)",
+        coverType: "Card Cover",
+        synopsis: "Why your thinking is the beginning and end of suffering — a simple guide to inner peace.",
+        excerpt: "“Thinking is optional; peace is your natural state.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 45,
+        title: "A Thousand Splendid Suns",
+        urduTitle: "",
+        author: "Khaled Hosseini",
+        category: "Self-Help",
+        language: "English",
+        pricePKR: 430,
+        oldPricePKR: 860,
+        rating: 4.9,
+        reviewsCount: 710,
+        pages: 384,
+        isbn: "978-1594489501",
+        publisher: "Riverhead Books",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        image: "images/a thousand suplendid suns ( self help).jpeg",
+        coverGrad: "linear-gradient(155deg, #b45309, #9a3412, #431407)",
+        coverType: "Card Cover",
+        synopsis: "A breathtaking story of two Afghan women whose lives intertwine through courage, sacrifice, and enduring hope.",
+        excerpt: "“One could not count the moons that shimmer on her roofs, or the thousand splendid suns that hide behind her walls.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 46,
+        title: "Ar-Raheeq Al-Makhtum (The Sealed Nectar)",
+        urduTitle: "الرحیق المختوم",
+        author: "Safi-ur-Rahman al-Mubarakpuri",
+        category: "Islamic Books",
+        language: "English",
+        pricePKR: 1600,
+        oldPricePKR: 3200,
+        rating: 5.0,
+        reviewsCount: 730,
+        pages: 588,
+        isbn: "978-9960899558",
+        publisher: "Darussalam",
+        inStock: true,
+        badge: "50% OFF",
+        badgeType: "sale",
+        coverGrad: "linear-gradient(155deg, #064e3b, #0f766e, #042f2e)",
+        coverType: "Card Cover",
+        synopsis: "First-prize winner of the Muslim World League Seerah competition — a comprehensive, authentic biography of Prophet Muhammad (PBUH).",
+        excerpt: "A richly detailed and verified account of the Noble Prophet's life in Makkah and Madinah.",
+        isUrduExcerpt: false
+      },
+      {
+        id: 47,
+        title: "Reclaim Your Heart",
+        urduTitle: "",
+        author: "Yasmin Mogahed",
+        category: "Islamic Books",
+        language: "English",
+        pricePKR: 1100,
+        oldPricePKR: 2000,
+        rating: 4.9,
+        reviewsCount: 462,
+        pages: 208,
+        isbn: "978-0990387688",
+        publisher: "FB Publishing",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        coverGrad: "linear-gradient(155deg, #831843, #9d174d, #500724)",
+        coverType: "Card Cover",
+        synopsis: "Spiritual reflections on detachment, heartbreak, hope, and anchoring the soul solely in Allah (SWT).",
+        excerpt: "“Only turning to the Creator brings true peace.”",
+        isUrduExcerpt: false
+      },
+      {
+        id: 48,
+        title: "La Tahzan (Don't Be Sad)",
+        urduTitle: "لا تحزن — غم نہ کریں",
+        author: "Dr. Aaidh ibn Abdullah al-Qarni",
+        category: "Islamic Books",
+        language: "Urdu",
+        pricePKR: 1320,
+        oldPricePKR: 2400,
+        rating: 4.9,
+        reviewsCount: 398,
+        pages: 464,
+        isbn: "978-9960850443",
+        publisher: "Darussalam Urdu",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        coverGrad: "linear-gradient(155deg, #14532d, #15803d, #052e16)",
+        coverType: "Hardcover",
+        synopsis: "Islamic guidance rooted in the Quran and Sunnah for overcoming anxiety, grief, and despair.",
+        excerpt: "آج کے دن میں جیو! کل کی فکر چھوڑ کر اللہ کی دی ہوئی نعمتوں پر شکر ادا کرو۔",
+        isUrduExcerpt: true
+      },
+      {
+        id: 49,
+        title: "Kulliyat-e-Iqbal (Urdu)",
+        urduTitle: "کلیاتِ اقبال",
+        author: "Allama Muhammad Iqbal",
+        category: "Urdu Poetry",
+        language: "Urdu",
+        pricePKR: 1650,
+        oldPricePKR: 3000,
+        rating: 5.0,
+        reviewsCount: 380,
+        pages: 720,
+        isbn: "978-969-350-441-5",
+        publisher: "Iqbal Academy",
+        inStock: true,
+        badge: "45% OFF",
+        badgeType: "sale",
+        coverGrad: "linear-gradient(155deg, #581c87, #3b0764, #1e1b4b)",
+        coverType: "Hardcover",
+        synopsis: "Complete Urdu poetic works of Allama Iqbal: Bang-e-Dra, Bal-e-Jibril, Zarb-e-Kalim, and Armaghan-e-Hijaz.",
+        excerpt: "خودی کو کر بلند اتنا کہ ہر تقدیر سے پہلے / خدا بندے سے خود پوچھے بتا تیری رضا کیا ہے",
+        isUrduExcerpt: true
+      }
+    ];
+
+    const BUNDLES = [
+      {
+        id: "b1",
+        title: "NB Exclusive Deal — Choose 2 Sets",
+        badge: "EXCLUSIVE DEAL",
+        desc: "Choose any 2 Mega Sets (B3, Haalim, Mala, Bismil, Ankaboot, Zavia 3-Part, Abdullah, Rooh-e-Yaram) in Rs. 3,900!",
+        image: "images/package_01.jpeg",
+        bundlePKR: 3900,
+        originalPKR: 7200
+      },
+      {
+        id: "b2",
+        title: "Mega Sale Deal 1 — Choose 5 Books",
+        badge: "FREE BOOKMARK",
+        desc: "Pick any 5 Urdu Novels from our 20-Book Mega Sale List (Maseel, Bakht, Jannat Kay Pattay, Kahaf, Man-o-Salwa & more).",
+        image: "images/Package_02.jpeg",
+        bundlePKR: 4500,
+        originalPKR: 8500
+      },
+      {
+        id: "b3",
+        title: "Mega Sale Special — Choose 5 Books",
+        badge: "50% OFF DEAL",
+        desc: "Special 5-Book Combo Offer with Free Signature Bookmark from Namal Book Store's 20-novel collection.",
+        image: "images/Package_03.jpeg",
+        bundlePKR: 4100,
+        originalPKR: 8200
+      },
+      {
+        id: "b4",
+        title: "Self-Help Bundle 01 — Pack of 6 Books",
+        badge: "50% OFF BUNDLE",
+        desc: "6 bestselling English Self-Help Card Cover books in just Rs. 1,499!",
+        image: "images/self help bundle 01 ( 6 books in just 1499rs) .jpeg",
+        bundlePKR: 1499,
+        originalPKR: 3000
+      },
+      {
+        id: "b5",
+        title: "Self-Help Bundle 02 — Mega Collection",
+        badge: "45% OFF BUNDLE",
+        desc: "Complete English Self-Help Card Cover Mega Bundle in Rs. 2,790.",
+        image: "images/self help bundle 02 ( 2790Rs ).jpeg",
+        bundlePKR: 2790,
+        originalPKR: 5000
+      },
+      {
+        id: "b6",
+        title: "Self-Help Bundle 03 — Pack of 4 Books",
+        badge: "50% OFF BUNDLE",
+        desc: "4 essential English Self-Help Card Cover books in just Rs. 1,499.",
+        image: "images/self help bundle 03 pack of 4 in just 1499rs.jpeg",
+        bundlePKR: 1499,
+        originalPKR: 2900
+      },
+      {
+        id: "b7",
+        title: "Self-Help Bundle 04 — Pack of 4 Books",
+        badge: "45% OFF BUNDLE",
+        desc: "4 top-rated English Self-Help Card Cover books in just Rs. 1,899.",
+        image: "images/self help bundle 04 pack of 4 in just 1899Rs .jpeg",
+        bundlePKR: 1899,
+        originalPKR: 3400
+      },
+      {
+        id: "b8",
+        title: "Self-Help Bundle 05 — Set of 4 Books",
+        badge: "50% OFF BUNDLE",
+        desc: "Set of 4 popular English Self-Help Card Cover books in just Rs. 1,250.",
+        image: "images/self help bundle 05 set of 4 in just 1250rs .jpeg",
+        bundlePKR: 1250,
+        originalPKR: 2500
+      },
+      {
+        id: "b9",
+        title: "Self-Help Bundle 06 — Pack of 8 Books",
+        badge: "50% OFF BUNDLE",
+        desc: "8 bestselling English Self-Help Card Cover books in just Rs. 2,599.",
+        image: "images/self help bundle 06 pack of 8 in just 2599Rs .jpeg",
+        bundlePKR: 2599,
+        originalPKR: 5200
+      },
+      {
+        id: "b10",
+        title: "Self-Help Bundle 07 — Pack of 15 Books",
+        badge: "MEGA VALUE",
+        desc: "Massive 15-Book English Self-Help Card Cover Library Pack in just Rs. 4,499!",
+        image: "images/self help bundle 07 pack of 15 books in just 4499Rs .jpeg",
+        bundlePKR: 4499,
+        originalPKR: 9000
+      },
+      {
+        id: "b11",
+        title: "Self-Help Bundle 08 — Pack of 6 Books",
+        badge: "50% OFF BUNDLE",
+        desc: "6 must-read English Self-Help Card Cover books in just Rs. 1,899.",
+        image: "images/self help bundle 08 pack of 6 in just 1899Rs .jpeg",
+        bundlePKR: 1899,
+        originalPKR: 3800
+      },
+      {
+        id: "b12",
+        title: "Self-Help Set of 5 Books",
+        badge: "50% OFF SET",
+        desc: "Set of 5 popular English Self-Help Card Cover books in just Rs. 1,990.",
+        image: "images/set of 5 self help books in just 1990Rs .jpeg",
+        bundlePKR: 1990,
+        originalPKR: 3980
+      }
+    ];
+
+    const AUTHORS = [
+      "Nemrah Ahmad",
+      "Umera Ahmed",
+      "Mehrulnisa Shahmeer",
+      "Rabia Khan",
+      "Hashim Nadeem",
+      "Bano Qudsia",
+      "Ghazi Sikandar",
+      "James Clear",
+      "Robert Greene",
+      "Elif Shafak",
+      "Khaled Hosseini"
+    ];
+
+    // State
+    const STORAGE_KEY = "namal_bookstore_v3";
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        cart: [],
+        wishlist: [],
+        orders: [],
+        requests: [],
+        reviews: {
+          1: [{ name: "Ayesha S.", rating: 5, text: "Namal arrived in crisp original hardcover, packing was top notch!" }],
+          29: [{ name: "Hamza R.", rating: 5, text: "Atomic Habits card cover quality is great for Rs. 450!" }],
+          8: [{ name: "Fatima K.", rating: 5, text: "Abdullah complete yakja edition received in 2 days via COD." }]
+        },
+        promo: null,
+        giftWrap: false
+      };
+    }
+
+    const store = loadState();
+    let activeCategory = "All";
+    let activeAuthor = "";
+    let searchQuery = "";
+    let languageFilter = "All";
+    let inStockOnly = false;
+    let maxPricePKR = 2500;
+    let sortMode = "featured";
+    let selectedPayment = "Cash on Delivery (COD)";
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+    }
+
+    // Pakistani Rupee (PKR / Rs.) Formatter
+    function formatPrice(pkrAmount) {
+      return "Rs. " + Math.round(pkrAmount).toLocaleString("en-PK");
+    }
+
+    function refreshStaticPrices() {
+      document.querySelectorAll("[data-price]").forEach(el => {
+        const pkr = Number(el.getAttribute("data-price"));
+        el.textContent = formatPrice(pkr);
+      });
+      document.getElementById("priceValue").textContent = formatPrice(maxPricePKR);
+      document.getElementById("giftPriceLabel").textContent = formatPrice(150);
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 250);
+      }, 2400);
+    }
+
+    // Categories & Authors
+    const CATEGORIES = ["All", "Urdu Novels", "Self-Help", "Islamic Books", "Urdu Poetry"];
+
+    function renderCategories() {
+      document.getElementById("categoryPills").innerHTML = CATEGORIES.map(cat => `
+        <button class="pill ${activeCategory === cat ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</button>
+      `).join("");
+    }
+
+    function renderAuthors() {
+      document.getElementById("authorChips").innerHTML = AUTHORS.map(a => `
+        <button class="author-chip ${activeAuthor === a ? "active" : ""}" onclick="selectAuthor('${a.replace(/'/g, "\\'")}')">${a}</button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderBooks();
+    }
+
+    function selectAuthor(name) {
+      activeAuthor = activeAuthor === name ? "" : name;
+      renderAuthors();
+      renderBooks();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function clearAuthor() {
+      activeAuthor = "";
+      renderAuthors();
+      renderBooks();
+    }
+
+    // Bundles
+    function renderBundles() {
+      document.getElementById("bundleGrid").innerHTML = BUNDLES.map(b => `
+        <article class="bundle-card">
+          <div class="bundle-banner-wrap" onclick="openBundleModal('${b.id}')">
+            <img src="${b.image}" alt="${b.title}" class="bundle-banner-img" loading="lazy" />
+          </div>
+          <span class="bundle-badge">${b.badge}</span>
+          <h3>${b.title}</h3>
+          <p>${b.desc}</p>
+          <div class="bundle-footer">
+            <div>
+              <span class="price-now">${formatPrice(b.bundlePKR)}</span>
+              <span class="price-old">${formatPrice(b.originalPKR)}</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-ghost btn-sm" onclick="openBundleModal('${b.id}')">View Deal</button>
+              <button class="btn btn-primary btn-sm" onclick="addBundleToCart('${b.id}')">+ Add Deal</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openBundleModal(bundleId) {
+      const b = BUNDLES.find(x => x.id === bundleId);
+      if (!b) return;
+      document.getElementById("bookModalContent").innerHTML = `
+        <button class="close-btn" onclick="closeAllOverlays()" style="position: absolute; top: 16px; right: 16px;" aria-label="Close">&times;</button>
+        <div class="book-detail-grid">
+          <div>
+            <img src="${b.image}" alt="${b.title}" style="width: 100%; border-radius: 14px; box-shadow: var(--shadow-md); display: block;" />
+          </div>
+          <div>
+            <span class="bundle-badge">${b.badge}</span>
+            <h2 class="serif" style="font-size: 1.55rem; font-weight: 800; margin: 10px 0 8px;">${b.title}</h2>
+            <div style="margin-bottom: 12px;">
+              <span class="price-now" style="font-size: 1.45rem;">${formatPrice(b.bundlePKR)}</span>
+              <span class="price-old">${formatPrice(b.originalPKR)}</span>
+            </div>
+            <p style="font-size: 0.94rem; color: var(--text-muted); margin-bottom: 16px;">${b.desc}</p>
+            <div class="detail-specs-grid">
+              <div><strong>Freebie:</strong> Signature Bookmark</div>
+              <div><strong>Status:</strong> In Stock</div>
+              <div><strong>Delivery:</strong> All Pakistan COD</div>
+              <div><strong>Brand:</strong> NB — Namal Book Store</div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 14px;" onclick="addBundleToCart('${b.id}'); closeAllOverlays();">
+              Add This Package Deal to Bag • ${formatPrice(b.bundlePKR)}
+            </button>
+          </div>
+        </div>
+      `;
+      openOverlay("bookModal");
+    }
+
+    function addBundleToCart(bundleId) {
+      const b = BUNDLES.find(x => x.id === bundleId);
+      if (!b) return;
+      const existing = store.cart.find(i => i.isBundle && i.id === b.id);
+      if (existing) existing.qty += 1;
+      else store.cart.push({ id: b.id, isBundle: true, format: "Package Deal", qty: 1 });
+      saveState();
+      updateBadges();
+      renderCartDrawer();
+      showToast(`Added "${b.title}" to your book bag!`);
+    }
+
+    // Filter & Render Books
+    function getFilteredBooks() {
+      const q = searchQuery.trim().toLowerCase();
+      let list = BOOKS.filter(b => {
+        const matchCat = activeCategory === "All" || b.category === activeCategory;
+        const matchAuthor = !activeAuthor || b.author === activeAuthor;
+        const matchLang = languageFilter === "All" || b.language === languageFilter;
+        const matchStock = !inStockOnly || b.inStock;
+        const matchPrice = b.pricePKR <= maxPricePKR;
+        const matchQuery = !q ||
+          b.title.toLowerCase().includes(q) ||
+          b.urduTitle.includes(q) ||
+          b.author.toLowerCase().includes(q) ||
+          b.isbn.toLowerCase().includes(q) ||
+          b.category.toLowerCase().includes(q);
+        return matchCat && matchAuthor && matchLang && matchStock && matchPrice && matchQuery;
+      });
+
+      if (sortMode === "price-asc") list.sort((a, b) => a.pricePKR - b.pricePKR);
+      if (sortMode === "price-desc") list.sort((a, b) => b.pricePKR - a.pricePKR);
+      if (sortMode === "rating") list.sort((a, b) => b.rating - a.rating);
+      return list;
+    }
+
+    function renderBooks() {
+      const items = getFilteredBooks();
+      const authorLabel = activeAuthor ? ` by ${activeAuthor}` : "";
+      document.getElementById("resultCount").textContent = `Showing ${items.length} of ${BOOKS.length} books${authorLabel}`;
+
+      const grid = document.getElementById("bookGrid");
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>No books matched your filters</h3>
+            <p>You can reset filters or request any unavailable Urdu, Self-Help, or Islamic book from our team.</p>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+              <button class="btn btn-primary btn-sm" onclick="resetFilters()">Reset Filters</button>
+              <button class="btn btn-ghost btn-sm" onclick="openRequestModal()">Request a Book</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(b => {
+        const badgeCls = b.badgeType === "sale" ? "badge-sale" : b.badgeType === "new" ? "badge-new" : "badge-hot";
+        return `
+          <article class="book-card" onclick="openBookModal(${b.id})" style="cursor: pointer;">
+            <div class="book-cover-stage">
+              ${b.badge ? `<span class="book-badge ${badgeCls}">${b.badge}</span>` : ""}
+
+              ${b.image
+                ? `<img src="${b.image}" alt="${b.title}" class="book-photo" loading="lazy" />`
+                : `<div class="book-cover" style="background: ${b.coverGrad};">
+                    <div class="book-cover-cat">${b.category}</div>
+                    <div>
+                      <div class="book-cover-title">${b.title}</div>
+                      ${b.urduTitle ? `<div class="book-cover-urdu urdu-text">${b.urduTitle}</div>` : ""}
+                    </div>
+                    <div class="book-cover-author">${b.author}</div>
+                  </div>`
+              }
+
+              <span class="lang-pill">${b.language}</span>
+            </div>
+
+            <div class="book-body">
+              <div class="book-meta">
+                <span>${b.category}</span>
+                <span class="rating">★ ${b.rating} <span style="color: var(--text-muted); font-weight: 400;">(${b.reviewsCount})</span></span>
+              </div>
+
+              <h3 class="book-title">${b.title}</h3>
+              <span class="book-author" onclick="event.stopPropagation(); selectAuthor('${b.author.replace(/'/g, "\\'")}')">by ${b.author}</span>
+
+              <div class="book-specs">
+                <span>${b.pages} pages</span>
+                <span>•</span>
+                <span>${b.coverType}</span>
+                <span>•</span>
+                <span style="color: ${b.inStock ? "var(--success)" : "var(--danger)"}; font-weight: 700;">
+                  ${b.inStock ? "In Stock" : "Out of Stock"}
+                </span>
+              </div>
+
+              <div class="book-footer">
+                <div>
+                  <span class="price-now">${formatPrice(b.pricePKR)}</span>
+                  ${b.oldPricePKR ? `<span class="price-old">${formatPrice(b.oldPricePKR)}</span>` : ""}
+                </div>
+                <div class="card-actions" onclick="event.stopPropagation()">
+                  <button class="btn btn-accent btn-sm" onclick="shopNow(${b.id})">Shop Now</button>
+                  ${b.inStock
+                    ? `<button class="btn btn-primary btn-sm" onclick="addToCart(${b.id})">+ Bag</button>`
+                    : `<button class="btn btn-ghost btn-sm" onclick="openRequestModal('${b.title.replace(/'/g, "\\'")}')">Notify</button>`
+                  }
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      activeAuthor = "";
+      searchQuery = "";
+      languageFilter = "All";
+      inStockOnly = false;
+      maxPricePKR = 2500;
+      sortMode = "featured";
+
+      document.getElementById("searchInput").value = "";
+      document.getElementById("languageFilter").value = "All";
+      document.getElementById("inStockOnly").checked = false;
+      document.getElementById("priceRange").value = 2500;
+      document.getElementById("sortSelect").value = "featured";
+
+      refreshStaticPrices();
+      renderCategories();
+      renderAuthors();
+      renderBooks();
+    }
+
+    // Cart Logic
+    function getBookPriceForFormat(book) {
+      return book.pricePKR;
+    }
+
+    function addToCart(bookId, format = null, qty = 1, silent = false) {
+      const book = BOOKS.find(b => b.id === bookId);
+      if (!book || !book.inStock) return;
+      const chosenFormat = format || book.coverType;
+      const existing = store.cart.find(i => !i.isBundle && i.id === bookId && i.format === chosenFormat);
+      if (existing) existing.qty += qty;
+      else store.cart.push({ id: bookId, format: chosenFormat, qty });
+
+      saveState();
+      updateBadges();
+      renderCartDrawer();
+      if (!silent) showToast(`Added "${book.title}" (${chosenFormat}) to bag`);
+    }
+
+    function shopNow(bookId, format = null, qty = 1) {
+      addToCart(bookId, format, qty, true);
+      openCheckoutModal();
+    }
+
+    function updateCartQty(idx, delta) {
+      const item = store.cart[idx];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) store.cart.splice(idx, 1);
+      saveState();
+      updateBadges();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(idx) {
+      store.cart.splice(idx, 1);
+      saveState();
+      updateBadges();
+      renderCartDrawer();
+    }
+
+    function toggleGiftWrap(checked) {
+      store.giftWrap = checked;
+      saveState();
+      renderCartDrawer();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      if (!code) {
+        store.promo = null;
+        saveState();
+        renderCartDrawer();
+        showToast("Promo code cleared");
+        return;
+      }
+      if (code === "NB10" || code === "NAMAL20") {
+        store.promo = code;
+        saveState();
+        renderCartDrawer();
+        showToast(`Code ${code} applied!`);
+      } else {
+        showToast("Invalid code. Try NB10 or NAMAL20");
+      }
+    }
+
+    function getCartTotals() {
+      const subtotalPKR = store.cart.reduce((sum, item) => {
+        if (item.isBundle) {
+          const bundle = BUNDLES.find(x => x.id === item.id);
+          return sum + (bundle ? bundle.bundlePKR * item.qty : 0);
+        }
+        const b = BOOKS.find(x => x.id === item.id);
+        return sum + (b ? getBookPriceForFormat(b, item.format) * item.qty : 0);
+      }, 0);
+
+      const giftPKR = store.cart.length && store.giftWrap ? 150 : 0;
+      const rate = store.promo === "NB10" ? 0.10 : store.promo === "NAMAL20" ? 0.20 : 0;
+      const discountPKR = subtotalPKR * rate;
+      const netPKR = Math.max(0, subtotalPKR - discountPKR);
+      const shippingPKR = netPKR === 0 ? 0 : (netPKR >= 2500 ? 0 : 200);
+      const totalPKR = netPKR + giftPKR + shippingPKR;
+
+      return { subtotalPKR, giftPKR, discountPKR, shippingPKR, totalPKR };
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById("cartItems");
+      const { subtotalPKR, giftPKR, discountPKR, shippingPKR, totalPKR } = getCartTotals();
+      const count = store.cart.reduce((s, i) => s + i.qty, 0);
+
+      document.getElementById("drawerCartCount").textContent = count;
+      document.getElementById("giftWrapToggle").checked = !!store.giftWrap;
+      document.getElementById("subtotalText").textContent = formatPrice(subtotalPKR);
+      document.getElementById("shippingText").textContent = subtotalPKR === 0 ? formatPrice(0) : (shippingPKR === 0 ? "FREE" : formatPrice(shippingPKR));
+      document.getElementById("totalText").textContent = formatPrice(totalPKR);
+
+      const giftRow = document.getElementById("giftRow");
+      if (giftPKR > 0) {
+        giftRow.style.display = "flex";
+        document.getElementById("giftRowVal").textContent = formatPrice(giftPKR);
+      } else {
+        giftRow.style.display = "none";
+      }
+
+      const discountRow = document.getElementById("discountRow");
+      if (discountPKR > 0 && store.promo) {
+        discountRow.style.display = "flex";
+        document.getElementById("promoCodeLabel").textContent = store.promo;
+        document.getElementById("discountText").textContent = "-" + formatPrice(discountPKR);
+      } else {
+        discountRow.style.display = "none";
+      }
+
+      const remaining = Math.max(0, 2500 - (subtotalPKR - discountPKR));
+      const pct = Math.min(100, ((subtotalPKR - discountPKR) / 2500) * 100);
+      document.getElementById("shippingProgress").style.width = `${pct}%`;
+      document.getElementById("shippingMsg").innerHTML = remaining === 0 && subtotalPKR > 0
+        ? "<strong>Free Delivery Unlocked!</strong> Plus 1 free bookmark included."
+        : `Add <strong>${formatPrice(remaining)}</strong> more for Free Delivery!`;
+
+      const checkoutBtn = document.getElementById("checkoutTrigger");
+      checkoutBtn.disabled = store.cart.length === 0;
+      checkoutBtn.style.opacity = store.cart.length === 0 ? "0.5" : "1";
+
+      if (!store.cart.length) {
+        container.innerHTML = `
+          <div class="empty-state" style="padding: 36px 16px;">
+            <h3>Your book bag is empty</h3>
+            <p>Browse Urdu novels, self-help classics, and Islamic books.</p>
+            <button class="btn btn-primary btn-sm" onclick="closeAllOverlays()">Browse Books</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = store.cart.map((item, idx) => {
+        if (item.isBundle) {
+          const bundle = BUNDLES.find(x => x.id === item.id);
+          if (!bundle) return "";
+          return `
+            <div class="cart-item">
+              <img src="${bundle.image}" alt="${bundle.title}" class="cart-thumb-img" />
+              <div class="cart-info">
+                <h4>${bundle.title}</h4>
+                <div class="cart-variant">${item.format} • ${formatPrice(bundle.bundlePKR)}</div>
+                <div class="qty-row">
+                  <div class="qty-ctrl">
+                    <button onclick="updateCartQty(${idx}, -1)">-</button>
+                    <span>${item.qty}</span>
+                    <button onclick="updateCartQty(${idx}, 1)">+</button>
+                  </div>
+                  <strong>${formatPrice(bundle.bundlePKR * item.qty)}</strong>
+                  <button onclick="removeCartItem(${idx})" style="color: var(--danger); font-size: 0.78rem; font-weight: 700;">Remove</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        const b = BOOKS.find(x => x.id === item.id);
+        if (!b) return "";
+        const unitPKR = getBookPriceForFormat(b, item.format);
+        return `
+          <div class="cart-item">
+            ${b.image
+              ? `<img src="${b.image}" alt="${b.title}" class="cart-thumb-img" />`
+              : `<div class="cart-mini-cover" style="background: ${b.coverGrad};">${b.title.slice(0, 18)}</div>`
+            }
+            <div class="cart-info">
+              <h4>${b.title}</h4>
+              <div class="cart-variant">${item.format} • ${formatPrice(unitPKR)}</div>
+              <div class="qty-row">
+                <div class="qty-ctrl">
+                  <button onclick="updateCartQty(${idx}, -1)">-</button>
+                  <span>${item.qty}</span>
+                  <button onclick="updateCartQty(${idx}, 1)">+</button>
+                </div>
+                <strong>${formatPrice(unitPKR * item.qty)}</strong>
+                <button onclick="removeCartItem(${idx})" style="color: var(--danger); font-size: 0.78rem; font-weight: 700;">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateBadges() {
+      document.getElementById("cartCount").textContent = store.cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    // Book Detail Modal (Look Inside, Format Price, ISBN, Reviews)
+    let activeModalBookId = null;
+    let modalFormat = "Paperback";
+    let modalQty = 1;
+
+    function openBookModal(bookId) {
+      const b = BOOKS.find(x => x.id === bookId);
+      if (!b) return;
+      activeModalBookId = bookId;
+      modalFormat = b.coverType;
+      modalQty = 1;
+
+      const priceNow = b.pricePKR;
+      const reviews = store.reviews[bookId] || [];
+
+      document.getElementById("bookModalContent").innerHTML = `
+        <button class="close-btn" onclick="closeAllOverlays()" style="position: absolute; top: 16px; right: 16px;" aria-label="Close">&times;</button>
+        <div class="book-detail-grid">
+          <div class="detail-cover-wrap">
+            ${b.image
+              ? `<img src="${b.image}" alt="${b.title}" class="detail-photo" />`
+              : `<div class="book-cover" style="background: ${b.coverGrad}; width: 165px; height: 235px; cursor: default;">
+                  <div class="book-cover-cat">${b.category}</div>
+                  <div>
+                    <div class="book-cover-title" style="font-size: 1.05rem;">${b.title}</div>
+                    ${b.urduTitle ? `<div class="book-cover-urdu urdu-text">${b.urduTitle}</div>` : ""}
+                  </div>
+                  <div class="book-cover-author">${b.author}</div>
+                </div>`
+            }
+            <button class="btn btn-ghost btn-sm" style="margin-top: 14px; width: 100%;" onclick="toggleExcerpt()">
+              📖 Look Inside / Sample
+            </button>
+          </div>
+
+          <div>
+            <div class="book-meta" style="margin-bottom: 4px;">
+              <span>${b.category} • ${b.language}</span>
+              <span class="rating">★ ${b.rating} (${b.reviewsCount + reviews.length} reviews)</span>
+            </div>
+            <h2 class="serif" style="font-size: 1.55rem; font-weight: 800; line-height: 1.2;">${b.title}</h2>
+            ${b.urduTitle ? `<div class="urdu-text" style="font-size: 1.2rem; color: var(--primary); margin-top: 4px;">${b.urduTitle}</div>` : ""}
+            <div style="font-size: 0.92rem; color: var(--primary); font-weight: 700; margin: 4px 0 10px;">by ${b.author}</div>
+
+            <div>
+              <span class="price-now" id="modalPriceText" style="font-size: 1.45rem;">${formatPrice(priceNow)}</span>
+              ${b.oldPricePKR ? `<span class="price-old">${formatPrice(b.oldPricePKR)}</span>` : ""}
+              ${b.badge ? `<span class="book-badge badge-sale" style="position: static; margin-left: 8px;">${b.badge}</span>` : ""}
+            </div>
+
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 10px;">${b.synopsis}</p>
+
+            <div class="detail-specs-grid">
+              <div><strong>Pages:</strong> ${b.pages}</div>
+              <div><strong>Cover Type:</strong> ${b.coverType}</div>
+              <div><strong>Publisher:</strong> ${b.publisher}</div>
+              <div><strong>ISBN:</strong> ${b.isbn}</div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+              <div class="qty-ctrl">
+                <button onclick="changeModalQty(-1)">-</button>
+                <span id="modalQtyDisplay">1</span>
+                <button onclick="changeModalQty(1)">+</button>
+              </div>
+              ${b.inStock
+                ? `<button class="btn btn-primary" style="flex: 1;" onclick="addToCart(${b.id}, modalFormat, modalQty); closeAllOverlays();">Add to Book Bag</button>
+                   <button class="btn btn-accent" style="flex: 1;" onclick="shopNow(${b.id}, modalFormat, modalQty);">Shop Now</button>`
+                : `<button class="btn btn-accent" style="flex: 1;" onclick="openRequestModal('${b.title.replace(/'/g, "\\'")}')">Notify When Restocked</button>`
+              }
+            </div>
+
+            <div class="excerpt-box ${b.isUrduExcerpt ? "urdu-text" : ""}" id="excerptBox">
+              <strong style="display: block; font-size: 0.78rem; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; direction: ltr;">Sample Excerpt</strong>
+              ${b.excerpt}
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-section">
+          <h3 style="font-size: 1.05rem; font-weight: 800;">Reader Reviews</h3>
+          <div id="reviewsList">
+            ${reviews.length ? reviews.map(r => `
+              <div class="review-card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <strong>${r.name}</strong>
+                  <span style="color: #d97706;">${"★".repeat(r.rating)}</span>
+                </div>
+                <p>${r.text}</p>
+              </div>
+            `).join("") : `<p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">No written reviews yet. Be the first to review!</p>`}
+          </div>
+
+          <form onsubmit="submitReview(event, ${b.id})" style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+            <input id="revName" type="text" placeholder="Your name" required style="padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.84rem;" />
+            <select id="revRating" style="padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.84rem;">
+              <option value="5">5 ★</option>
+              <option value="4">4 ★</option>
+              <option value="3">3 ★</option>
+            </select>
+            <input id="revText" type="text" placeholder="Write a short review..." required style="flex: 1; min-width: 180px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.84rem;" />
+            <button type="submit" class="btn btn-primary btn-sm">Post Review</button>
+          </form>
+        </div>
+      `;
+      openOverlay("bookModal");
+    }
+
+    function selectModalFormat(btn, fmt) {
+      modalFormat = fmt;
+      document.querySelectorAll("#formatOptions .variant-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const book = BOOKS.find(x => x.id === activeModalBookId);
+      if (book) {
+        document.getElementById("modalPriceText").textContent = formatPrice(getBookPriceForFormat(book, fmt));
+      }
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById("modalQtyDisplay").textContent = modalQty;
+    }
+
+    function toggleExcerpt() {
+      document.getElementById("excerptBox").classList.toggle("show");
+    }
+
+    function submitReview(e, bookId) {
+      e.preventDefault();
+      const name = document.getElementById("revName").value.trim();
+      const rating = Number(document.getElementById("revRating").value);
+      const text = document.getElementById("revText").value.trim();
+      if (!store.reviews[bookId]) store.reviews[bookId] = [];
+      store.reviews[bookId].unshift({ name, rating, text });
+      saveState();
+      showToast("Thank you for your book review!");
+      openBookModal(bookId);
+    }
+
+    // Checkout Modal
+    const WHATSAPP_NUMBER = "923229395192";
+
+    function openCheckoutModal() {
+      if (!store.cart.length) return;
+      selectedPayment = "Cash on Delivery (COD)";
+      const { subtotalPKR, giftPKR, discountPKR, shippingPKR, totalPKR } = getCartTotals();
+
+      document.getElementById("checkoutContent").innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <h2 class="serif" style="font-size: 1.4rem; font-weight: 800;">NB Bookstore Checkout</h2>
+          <button class="close-btn" onclick="closeAllOverlays()">&times;</button>
+        </div>
+
+        <form onsubmit="submitOrder(event)">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="custName">Full Name</label>
+              <input id="custName" type="text" required placeholder="Fatima Zahra" />
+            </div>
+            <div class="form-field">
+              <label for="custPhone">Mobile / WhatsApp</label>
+              <input id="custPhone" type="tel" required placeholder="0300-1234567" />
+            </div>
+            <div class="form-field full">
+              <label for="custEmail">Email Address</label>
+              <input id="custEmail" type="email" required placeholder="reader@example.com" />
+            </div>
+            <div class="form-field full">
+              <label for="custAddress">Street Address / House No.</label>
+              <input id="custAddress" type="text" required placeholder="House 14, Block B, Johar Town" />
+            </div>
+            <div class="form-field">
+              <label for="custCity">City</label>
+              <input id="custCity" type="text" required placeholder="Lahore / Karachi / Islamabad" />
+            </div>
+            <div class="form-field">
+              <label for="giftMessage">Gift / Bookmark Note (Optional)</label>
+              <input id="giftMessage" type="text" placeholder="Happy Reading!" />
+            </div>
+            <div class="form-field full">
+              <label>Payment Method</label>
+              <div class="payment-methods" style="grid-template-columns: repeat(3, 1fr);">
+                <button type="button" class="pay-option active" onclick="selectPayment(this, 'Cash on Delivery (COD)')">Cash on Delivery (COD)</button>
+                <button type="button" class="pay-option" onclick="selectPayment(this, 'JazzCash (Online Payment)')">JazzCash</button>
+                <button type="button" class="pay-option" onclick="selectPayment(this, 'EasyPaisa (Online Payment)')">EasyPaisa</button>
+              </div>
+              <div class="payment-account-box" id="onlinePaymentBox" style="display: none;">
+                <div style="font-weight: 800; margin-bottom: 4px;">Online Payment Accounts:</div>
+                <div>• <strong>JazzCash:</strong> <code>03238135134</code> — <strong>Anjuman Nasir</strong></div>
+                <div>• <strong>EasyPaisa:</strong> <code>03229395192</code> — <strong>Fatima Nasir</strong></div>
+                <div style="margin-top: 6px; color: #b45309; font-weight: 700;">
+                  Payment ke baad screenshot lazmi WhatsApp (03229395192) par share kijiye ga taake aap ka order confirm ho sake.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 16px;">
+            <div class="summary-line"><span>Books Subtotal</span><span>${formatPrice(subtotalPKR)}</span></div>
+            ${giftPKR ? `<div class="summary-line"><span>Gift Wrap &amp; Bookmark</span><span>${formatPrice(giftPKR)}</span></div>` : ""}
+            ${discountPKR ? `<div class="summary-line" style="color: var(--success);"><span>Discount</span><span>-${formatPrice(discountPKR)}</span></div>` : ""}
+            <div class="summary-line"><span>Delivery</span><span>${shippingPKR === 0 ? "FREE" : formatPrice(shippingPKR)}</span></div>
+            <div class="summary-total" style="margin-top: 6px;"><span>Payable Total</span><span>${formatPrice(totalPKR)}</span></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px; padding: 14px;">
+            Confirm &amp; Send Order on WhatsApp • ${formatPrice(totalPKR)}
+          </button>
+        </form>
+      `;
+      openOverlay("checkoutModal");
+    }
+
+    function selectPayment(btn, method) {
+      selectedPayment = method;
+      document.querySelectorAll(".pay-option").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const box = document.getElementById("onlinePaymentBox");
+      if (box) {
+        box.style.display = method.includes("COD") ? "none" : "block";
+      }
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const { totalPKR, shippingPKR } = getCartTotals();
+      const orderId = "NB-" + Math.floor(100000 + Math.random() * 900000);
+      const customer = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const email = document.getElementById("custEmail").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const city = document.getElementById("custCity").value.trim();
+      const giftNote = document.getElementById("giftMessage").value.trim();
+
+      const itemLines = store.cart.map((item, idx) => {
+        if (item.isBundle) {
+          const bundle = BUNDLES.find(x => x.id === item.id);
+          return `${idx + 1}. ${bundle ? bundle.title : "Bundle"} (${item.format}) x${item.qty} = ${formatPrice((bundle ? bundle.bundlePKR : 0) * item.qty)}`;
+        }
+        const b = BOOKS.find(x => x.id === item.id);
+        return `${idx + 1}. ${b ? b.title : "Book"} (${item.format}) x${item.qty} = ${formatPrice((b ? b.pricePKR : 0) * item.qty)}`;
+      });
+
+      const isOnlinePay = !selectedPayment.includes("COD");
+      const waLines = [
+        `*NEW ORDER — NB (Namal Book Store)*`,
+        `Order ID: *${orderId}*`,
+        `Name: ${customer}`,
+        `Phone: ${phone}`,
+        `Email: ${email}`,
+        `Address: ${address}, ${city}`,
+        ``,
+        `*Ordered Items:*`,
+        ...itemLines,
+        ``,
+        store.giftWrap ? `Gift Wrap & Bookmark: Yes (+Rs. 150)` : null,
+        giftNote ? `Gift Note: "${giftNote}"` : null,
+        `Delivery: ${shippingPKR === 0 ? "FREE" : formatPrice(shippingPKR)}`,
+        `Payment Method: *${selectedPayment}*`,
+        `*Total Payable: ${formatPrice(totalPKR)}*`,
+        isOnlinePay ? `\nPayment ke baad screenshot share kar raha/rahi hoon taake order confirm ho sake.` : null
+      ].filter(Boolean).join("\n");
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waLines)}`;
+
+      const order = {
+        id: orderId,
+        date: new Date().toLocaleString(),
+        customer,
+        city,
+        payment: selectedPayment,
+        giftNote,
+        itemsCount: store.cart.reduce((s, i) => s + i.qty, 0),
+        totalPKR
+      };
+
+      store.orders.unshift(order);
+      store.cart = [];
+      store.promo = null;
+      store.giftWrap = false;
+      saveState();
+      updateBadges();
+      renderCartDrawer();
+
+      window.open(waUrl, "_blank", "noopener");
+
+      document.getElementById("checkoutContent").innerHTML = `
+        <div style="text-align: center; padding: 18px 8px;">
+          <div style="width: 62px; height: 62px; border-radius: 50%; background: #dcfce7; color: #15803d; display: grid; place-items: center; margin: 0 auto 14px; font-size: 1.8rem; font-weight: 800;">✓</div>
+          <h2 class="serif" style="font-size: 1.5rem; font-weight: 800;">JazakAllah / Thank You, ${customer}!</h2>
+          <p style="color: var(--text-muted); margin: 8px 0 14px;">
+            Your order <strong>${orderId}</strong> (${selectedPayment}) is ready. Order details have been sent to WhatsApp <strong>03229395192</strong>.
+          </p>
+          ${isOnlinePay ? `
+            <div class="payment-account-box" style="max-width: 440px; margin: 0 auto 14px; text-align: left;">
+              <div style="font-weight: 800; margin-bottom: 4px;">Complete Your Online Payment:</div>
+              <div>• <strong>JazzCash:</strong> <code>03238135134</code> — <strong>Anjuman Nasir</strong></div>
+              <div>• <strong>EasyPaisa:</strong> <code>03229395192</code> — <strong>Fatima Nasir</strong></div>
+              <div style="margin-top: 6px; color: #b45309; font-weight: 700;">
+                Payment ke baad screenshot lazmi WhatsApp (03229395192) par share kijiye ga taake aap ka order confirm ho sake.
+              </div>
+            </div>
+          ` : ""}
+          <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; max-width: 440px; margin: 0 auto 16px; text-align: left; font-size: 0.9rem;">
+            <div><strong>Order ID:</strong> ${orderId}</div>
+            <div><strong>City:</strong> ${city}</div>
+            <div><strong>Total:</strong> ${formatPrice(totalPKR)}</div>
+            ${giftNote ? `<div><strong>Gift Note:</strong> "${giftNote}"</div>` : ""}
+          </div>
+          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <a href="${waUrl}" target="_blank" rel="noopener" class="btn" style="background: #16a34a; color: #fff;">
+              Send Order &amp; Screenshot on WhatsApp
+            </a>
+            <button class="btn btn-primary" onclick="closeAllOverlays()">Continue Browsing</button>
+          </div>
+        </div>
+      `;
+      showToast(`Order ${orderId} created — opening WhatsApp!`);
+    }
+
+    // Orders Modal
+    function openOrdersModal() {
+      const html = store.orders.length
+        ? store.orders.map(o => `
+            <div style="border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <div>
+                <div style="font-weight: 800;">${o.id}</div>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">${o.date} • ${o.city}</div>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">${o.itemsCount} book(s) • ${o.payment}</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-weight: 800;">${formatPrice(o.totalPKR)}</div>
+                <span style="font-size: 0.74rem; background: #dcfce7; color: #15803d; padding: 2px 9px; border-radius: 999px; font-weight: 700;">Processing &amp; Packing</span>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="empty-state" style="padding: 36px 16px;"><h3>No orders yet</h3><p>Your confirmed book parcels will show up here.</p></div>`;
+
+      document.getElementById("ordersContent").innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h2 class="serif" style="font-size: 1.35rem; font-weight: 800;">My Book Orders &amp; Tracking</h2>
+          <button class="close-btn" onclick="closeAllOverlays()">&times;</button>
+        </div>
+        <div class="payment-account-box" style="margin-top: 0; margin-bottom: 14px;">
+          <div style="font-weight: 800; margin-bottom: 4px;">Order Tracking on WhatsApp</div>
+          <div>Order tracking ke liye WhatsApp par rabta karein — aap ko <strong>Tracking ID</strong> send kar di jaye gi:</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+            <a href="https://wa.me/923270696900?text=Assalam-o-Alaikum!%20Mujhe%20apne%20order%20ki%20tracking%20ID%20chahiye." target="_blank" rel="noopener" class="btn btn-sm" style="background: #16a34a; color: #fff;">WhatsApp: 0327 0696900</a>
+            <a href="https://wa.me/923229395192?text=Assalam-o-Alaikum!%20Mujhe%20apne%20order%20ki%20tracking%20ID%20chahiye." target="_blank" rel="noopener" class="btn btn-sm" style="background: #16a34a; color: #fff;">WhatsApp: 0322 9395192</a>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">${html}</div>
+      `;
+      openOverlay("ordersModal");
+    }
+
+    // Request a Book Modal (Send via WhatsApp or Email)
+    const STORE_EMAIL = "namalbookstore@gmail.com";
+    let requestChannel = "WhatsApp";
+
+    function openRequestModal(prefillTitle = "") {
+      requestChannel = "WhatsApp";
+      document.getElementById("requestContent").innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <h2 class="serif" style="font-size: 1.35rem; font-weight: 800;">Request Any Book</h2>
+          <button class="close-btn" onclick="closeAllOverlays()">&times;</button>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Looking for a specific Urdu novel, Self-Help book, or Islamic book? Send your request directly via WhatsApp or Email.</p>
+        <form onsubmit="submitBookRequest(event)">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="reqTitle">Book Title</label>
+              <input id="reqTitle" type="text" required value="${prefillTitle}" placeholder="e.g. Aab-e-Hayat / Tafheem-ul-Quran" />
+            </div>
+            <div class="form-field">
+              <label for="reqAuthor">Author Name</label>
+              <input id="reqAuthor" type="text" placeholder="e.g. Umera Ahmed" />
+            </div>
+            <div class="form-field">
+              <label for="reqLang">Book Category / Cover</label>
+              <select id="reqLang">
+                <option>Urdu Novel (Hardcover)</option>
+                <option>English Self-Help (Card Cover)</option>
+                <option>Islamic Book</option>
+                <option>Urdu Poetry</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="reqContact">Your WhatsApp Number or Email Address</label>
+              <input id="reqContact" type="text" required placeholder="0300-1234567 or reader@example.com" />
+            </div>
+            <div class="form-field full">
+              <label>Send Request Via</label>
+              <div class="payment-methods" style="grid-template-columns: 1fr 1fr;">
+                <button type="button" class="pay-option active" onclick="selectRequestChannel(this, 'WhatsApp')">WhatsApp</button>
+                <button type="button" class="pay-option" onclick="selectRequestChannel(this, 'Email')">Email</button>
+              </div>
+            </div>
+          </div>
+          <button type="submit" id="reqSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: 16px;">Send Book Request via WhatsApp</button>
+        </form>
+      `;
+      openOverlay("requestModal");
+    }
+
+    function selectRequestChannel(btn, channel) {
+      requestChannel = channel;
+      btn.parentElement.querySelectorAll(".pay-option").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const submitBtn = document.getElementById("reqSubmitBtn");
+      if (submitBtn) submitBtn.textContent = `Send Book Request via ${channel}`;
+    }
+
+    function submitBookRequest(e) {
+      e.preventDefault();
+      const title = document.getElementById("reqTitle").value.trim();
+      const author = document.getElementById("reqAuthor").value.trim() || "Not specified";
+      const category = document.getElementById("reqLang").value;
+      const contact = document.getElementById("reqContact").value.trim();
+
+      store.requests.unshift({ title, author, category, contact, channel: requestChannel, date: new Date().toLocaleDateString() });
+      saveState();
+
+      const msgText = [
+        `*BOOK REQUEST — NB (Namal Book Store)*`,
+        `Book Title: ${title}`,
+        `Author: ${author}`,
+        `Category / Cover: ${category}`,
+        `Customer Contact: ${contact}`
+      ].join("\n");
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgText)}`;
+      const mailUrl = `mailto:${STORE_EMAIL}?subject=${encodeURIComponent("Book Request: " + title)}&body=${encodeURIComponent(msgText.replace(/\*/g, ""))}`;
+
+      window.open(requestChannel === "Email" ? mailUrl : waUrl, "_blank", "noopener");
+
+      document.getElementById("requestContent").innerHTML = `
+        <div style="text-align: center; padding: 14px 8px;">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: #dcfce7; color: #15803d; display: grid; place-items: center; margin: 0 auto 12px; font-size: 1.6rem; font-weight: 800;">✓</div>
+          <h2 class="serif" style="font-size: 1.35rem; font-weight: 800;">Book Request Ready!</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin: 8px 0 16px;">
+            Your request for <strong>${title}</strong> has been prepared via <strong>${requestChannel}</strong>.
+          </p>
+          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <a href="${waUrl}" target="_blank" rel="noopener" class="btn" style="background: #16a34a; color: #fff;">Send via WhatsApp</a>
+            <a href="${mailUrl}" class="btn btn-ghost">Send via Email</a>
+            <button class="btn btn-primary" onclick="closeAllOverlays()">Done</button>
+          </div>
+        </div>
+      `;
+      showToast(`Book request prepared via ${requestChannel}!`);
+    }
+
+    // Overlays
+    const backdrop = document.getElementById("backdrop");
+    function openOverlay(id) {
+      closeAllOverlays();
+      backdrop.classList.add("open");
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeAllOverlays() {
+      backdrop.classList.remove("open");
+      document.querySelectorAll(".drawer, .modal").forEach(el => el.classList.remove("open"));
+    }
+
+    // Listeners
+    document.getElementById("cartBtn").addEventListener("click", () => {
+      renderCartDrawer();
+      openOverlay("cartDrawer");
+    });
+
+    document.getElementById("ordersBtn").addEventListener("click", openOrdersModal);
+    backdrop.addEventListener("click", closeAllOverlays);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllOverlays(); });
+
+    const searchInputEl = document.getElementById("searchInput");
+    searchInputEl.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderBooks();
+    });
+    searchInputEl.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("languageFilter").addEventListener("change", e => {
+      languageFilter = e.target.value;
+      renderBooks();
+    });
+
+    document.getElementById("inStockOnly").addEventListener("change", e => {
+      inStockOnly = e.target.checked;
+      renderBooks();
+    });
+
+    document.getElementById("priceRange").addEventListener("input", e => {
+      maxPricePKR = Number(e.target.value);
+      refreshStaticPrices();
+      renderBooks();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      sortMode = e.target.value;
+      renderBooks();
+    });
+
+    // Init
+    refreshStaticPrices();
+    renderCategories();
+    renderAuthors();
+    renderBundles();
+    renderBooks();
+    updateBadges();
+    renderCartDrawer();
+  </script>
+</body>
+</html>
